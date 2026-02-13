@@ -1,12 +1,18 @@
 import type { Metadata } from 'next'
-import { Inter, JetBrains_Mono } from 'next/font/google'
+import { Syne, Manrope, JetBrains_Mono } from 'next/font/google'
 import { ThemeProvider } from '@/components/providers/theme-provider'
 import { Toaster } from '@/components/ui/sonner'
 import './globals.css'
 
-const inter = Inter({
+const syne = Syne({
     subsets: ['latin'],
-    variable: '--font-inter',
+    variable: '--font-heading',
+    display: 'swap',
+})
+
+const manrope = Manrope({
+    subsets: ['latin'],
+    variable: '--font-body',
     display: 'swap',
 })
 
@@ -19,23 +25,23 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
     title: {
         default: 'J-Star Blog',
-        template: '%s | J-Star Blog',
+        template: '%s — J-Star Blog',
     },
-    description: 'A Notion-style blog platform for developers and creators',
-    keywords: ['blog', 'developer', 'programming', 'tech', 'articles'],
-    authors: [{ name: 'J-Star' }],
-    creator: 'J-Star',
+    description: 'The Creative Constellation - Explorer of code, sound, and story. Documenting the journey through full-stack architecture, jazz improvisation, and the art of the cube.',
+    keywords: ['blog', 'developer', 'programming', 'tech', 'articles', 'creative', 'code', 'music', 'filmmaking'],
+    authors: [{ name: 'John Star' }],
+    creator: 'John Star',
     openGraph: {
         type: 'website',
         locale: 'en_US',
         title: 'J-Star Blog',
-        description: 'A Notion-style blog platform for developers and creators',
+        description: 'The Creative Constellation - Explorer of code, sound, and story.',
         siteName: 'J-Star Blog',
     },
     twitter: {
         card: 'summary_large_image',
         title: 'J-Star Blog',
-        description: 'A Notion-style blog platform for developers and creators',
+        description: 'The Creative Constellation - Explorer of code, sound, and story.',
     },
 }
 
@@ -47,10 +53,10 @@ export default function RootLayout({
     return (
         <html
             lang="en"
-            className={`${inter.variable} ${jetbrainsMono.variable}`}
+            className={`${syne.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
             suppressHydrationWarning
         >
-            <body className="font-sans antialiased">
+            <body className="font-body antialiased grain">
                 <ThemeProvider>
                     {children}
                     <Toaster richColors position="bottom-right" />

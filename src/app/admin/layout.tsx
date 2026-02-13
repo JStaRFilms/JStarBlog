@@ -6,10 +6,10 @@ export default function AdminLayout({
     children: React.ReactNode
 }) {
     return (
-        <div className="min-h-screen bg-background">
+        <div className="flex h-screen overflow-hidden">
             <AdminSidebar />
-            <main className="lg:pl-64">
-                <div className="p-6 lg:p-8 pt-16 lg:pt-8">
+            <main className="flex-1 overflow-y-auto bg-jstar-bg p-8 pt-20 lg:pt-8">
+                <div className="max-w-6xl mx-auto">
                     {children}
                 </div>
             </main>

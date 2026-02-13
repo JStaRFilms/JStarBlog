@@ -3,29 +3,17 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
-import { Button } from '@/components/ui/button'
-import { ThemeToggle } from './theme-toggle'
-import {
-    Home,
-    FileText,
-    Tag,
-    Folder,
-    Settings,
-    ExternalLink,
-    Menu,
-} from 'lucide-react'
+import { LayoutDashboard, FileEdit, Tag, FolderOpen, ImageIcon, ExternalLink } from 'lucide-react'
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet'
+import { Menu } from 'lucide-react'
 import { useState } from 'react'
 
 const sidebarLinks = [
-    { href: '/admin', label: 'Dashboard', icon: Home },
-    { href: '/admin/posts', label: 'Posts', icon: FileText },
+    { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
+    { href: '/admin/posts', label: 'Posts', icon: FileEdit },
     { href: '/admin/tags', label: 'Tags', icon: Tag },
-    { href: '/admin/categories', label: 'Categories', icon: Folder },
-]
-
-const optionalLinks = [
-    { href: '/admin/settings', label: 'Settings', icon: Settings },
+    { href: '/admin/categories', label: 'Categories', icon: FolderOpen },
+    { href: '/admin/media', label: 'Media', icon: ImageIcon },
 ]
 
 function SidebarContent({ onLinkClick }: { onLinkClick?: () => void }) {
@@ -34,19 +22,15 @@ function SidebarContent({ onLinkClick }: { onLinkClick?: () => void }) {
     return (
         <div className="flex flex-col h-full">
             {/* Logo */}
-            <div className="flex items-center gap-2 px-4 py-6 border-b">
-                <Link
-                    href="/admin"
-                    className="flex items-center gap-2 font-bold text-xl"
-                    onClick={onLinkClick}
-                >
-                    <span className="gradient-text">J-Star</span>
-                    <span className="text-muted-foreground font-normal">Admin</span>
-                </Link>
+            <div className="h-16 flex items-center px-6 border-b border-jstar-border">
+                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-jstar-brass/20 to-jstar-purple/20 border border-white/10 flex items-center justify-center mr-3">
+                    <span className="font-heading font-bold text-jstar-brass">J★</span>
+                </div>
+                <span className="font-heading font-bold tracking-tight">Admin</span>
             </div>
 
             {/* Navigation */}
-            <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto scrollbar-thin">
+            <nav className="flex-1 py-6 space-y-1 overflow-y-auto scrollbar-thin">
                 {sidebarLinks.map((link) => {
                     const Icon = link.icon
                     const isActive = pathname === link.href
@@ -57,59 +41,29 @@ function SidebarContent({ onLinkClick }: { onLinkClick?: () => void }) {
                             href={link.href}
                             onClick={onLinkClick}
                             className={cn(
-                                'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
+                                'flex items-center gap-3 px-6 py-3 text-sm font-medium transition-colors',
                                 isActive
-                                    ? 'bg-sidebar-accent text-sidebar-accent-foreground'
-                                    : 'text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-accent/50'
+                                    ? 'nav-item active'
+                                    : 'text-jstar-muted hover:text-white hover:bg-white/5'
                             )}
                         >
-                            <Icon className="h-4 w-4" />
+                            <Icon className="h-5 w-5" />
                             {link.label}
                         </Link>
                     )
                 })}
-
-                <div className="pt-4 mt-4 border-t border-sidebar-border">
-                    {optionalLinks.map((link) => {
-                        const Icon = link.icon
-                        const isActive = pathname === link.href
-
-                        return (
-                            <Link
-                                key={link.href}
-                                href={link.href}
-                                onClick={onLinkClick}
-                                className={cn(
-                                    'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
-                                    isActive
-                                        ? 'bg-sidebar-accent text-sidebar-accent-foreground'
-                                        : 'text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-accent/50'
-                                )}
-                            >
-                                <Icon className="h-4 w-4" />
-                                {link.label}
-                            </Link>
-                        )
-                    })}
-                </div>
             </nav>
 
-            {/* Footer */}
-            <div className="border-t border-sidebar-border p-4 space-y-3">
-                {/* View Blog Link */}
-                <Link
-                    href="/"
-                    target="_blank"
-                    className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-accent/50 transition-colors"
-                >
-                    <ExternalLink className="h-4 w-4" />
-                    View Blog
-                </Link>
-
-                {/* Theme Toggle */}
-                <div className="flex items-center justify-between px-3">
-                    <span className="text-xs text-muted-foreground">Theme</span>
-                    <ThemeToggle />
+            {/* User Section */}
+            <div className="p-4 border-t border-jstar-border">
+                <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-full bg-jstar-brass flex items-center justify-center font-bold text-jstar-bg text-xs">
+                        JS
+                    </div>
+                    <div className="flex-1 min-w-0">
+                        <p className="text-sm font-medium text-white truncate">John Star</p>
+                        <p className="text-xs text-jstar-muted truncate">john@jstar.com</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -122,27 +76,33 @@ export function AdminSidebar() {
     return (
         <>
             {/* Desktop Sidebar */}
-            <aside className="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:w-64 lg:flex-col bg-sidebar border-r">
+            <aside className="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:w-64 lg:flex-col bg-jstar-surface border-r border-jstar-border">
                 <SidebarContent />
             </aside>
 
             {/* Mobile Sidebar (Sheet) */}
             <Sheet open={open} onOpenChange={setOpen}>
                 <SheetTrigger asChild>
-                    <Button
-                        variant="ghost"
-                        size="icon"
-                        className="lg:hidden fixed top-3 left-3 z-50"
-                    >
-                        <Menu className="h-5 w-5" />
+                    <button className="lg:hidden fixed top-4 left-4 z-50 w-10 h-10 rounded-lg bg-jstar-surface border border-jstar-border flex items-center justify-center">
+                        <Menu className="h-5 w-5 text-jstar-text" />
                         <span className="sr-only">Toggle sidebar</span>
-                    </Button>
+                    </button>
                 </SheetTrigger>
-                <SheetContent side="left" className="p-0 w-64 bg-sidebar">
+                <SheetContent side="left" className="p-0 w-64 bg-jstar-surface border-jstar-border">
                     <SheetTitle className="sr-only">Navigation</SheetTitle>
                     <SidebarContent onLinkClick={() => setOpen(false)} />
                 </SheetContent>
             </Sheet>
+
+            {/* View Blog Link - Fixed bottom right on mobile */}
+            <Link
+                href="/"
+                target="_blank"
+                className="lg:hidden fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-2 bg-jstar-brass text-jstar-bg rounded-lg font-bold text-sm shadow-lg shadow-jstar-brass/20 hover:bg-jstar-brass-light transition-colors"
+            >
+                <ExternalLink className="h-4 w-4" />
+                View Blog
+            </Link>
         </>
     )
 }

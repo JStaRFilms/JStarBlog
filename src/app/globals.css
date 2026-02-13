@@ -5,21 +5,33 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ========================================
-   Premium Design System - J-Star Blog
-   Inspired by Linear, Vercel, Notion
+   J-Star Blog Design System
+   Creative Constellation Theme
    ======================================== */
 
 @theme inline {
-  /* Border radius scale */
+  /* Border radius */
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
   
-  /* Color system */
+  /* J-Star Color System */
+  --color-jstar-bg: var(--jstar-bg);
+  --color-jstar-surface: var(--jstar-surface);
+  --color-jstar-card: var(--jstar-card);
+  --color-jstar-border: var(--jstar-border);
+  --color-jstar-text: var(--jstar-text);
+  --color-jstar-muted: var(--jstar-muted);
+  --color-jstar-brass: var(--jstar-brass);
+  --color-jstar-brass-light: var(--jstar-brass-light);
+  --color-jstar-cyan: var(--jstar-cyan);
+  --color-jstar-purple: var(--jstar-purple);
+  --color-jstar-ruby: var(--jstar-ruby);
+  --color-jstar-film: var(--jstar-film);
+  
+  /* shadcn compatibility */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -39,15 +51,6 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  
-  /* Chart colors */
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  
-  /* Sidebar colors */
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -59,119 +62,103 @@
 }
 
 /* ========================================
-   Light Mode (Default)
+   Dark Mode (Primary Design)
    ======================================== */
 :root {
   --radius: 0.5rem;
   
-  /* Base colors - warm neutral */
-  --background: oklch(0.999 0.0005 90);
-  --foreground: oklch(0.145 0.01 250);
+  /* J-Star Colors */
+  --jstar-bg: #0A0A0F;
+  --jstar-surface: #13131A;
+  --jstar-card: #1A1A24;
+  --jstar-border: #2A2A38;
+  --jstar-text: #F0EDE8;
+  --jstar-muted: #8B8B9E;
+  --jstar-brass: #D4A843;
+  --jstar-brass-light: #F5C960;
+  --jstar-cyan: #00D4FF;
+  --jstar-purple: #7C3AED;
+  --jstar-ruby: #E63946;
+  --jstar-film: #FF6B35;
   
-  /* Card & Popover - slightly elevated */
-  --card: oklch(0.999 0.0005 90);
-  --card-foreground: oklch(0.145 0.01 250);
-  --popover: oklch(0.999 0.0005 90);
-  --popover-foreground: oklch(0.145 0.01 250);
-  
-  /* Primary - Deep indigo/violet */
-  --primary: oklch(0.45 0.18 270);
-  --primary-foreground: oklch(0.99 0 0);
-  
-  /* Secondary - Muted purple */
-  --secondary: oklch(0.96 0.01 270);
-  --secondary-foreground: oklch(0.25 0.05 270);
-  
-  /* Muted - Subtle background */
-  --muted: oklch(0.97 0.005 250);
-  --muted-foreground: oklch(0.45 0.02 250);
-  
-  /* Accent - Vibrant violet */
-  --accent: oklch(0.92 0.04 280);
-  --accent-foreground: oklch(0.25 0.08 280);
-  
-  /* Destructive - Clean red */
-  --destructive: oklch(0.55 0.22 25);
-  --destructive-foreground: oklch(0.99 0 0);
-  
-  /* Borders & Inputs */
-  --border: oklch(0.91 0.005 250);
-  --input: oklch(0.91 0.005 250);
-  --ring: oklch(0.55 0.15 270);
-  
-  /* Chart palette */
-  --chart-1: oklch(0.55 0.18 270);
-  --chart-2: oklch(0.60 0.15 200);
-  --chart-3: oklch(0.65 0.12 150);
-  --chart-4: oklch(0.70 0.10 50);
-  --chart-5: oklch(0.60 0.20 320);
+  /* shadcn compatibility - mapped to J-Star */
+  --background: #0A0A0F;
+  --foreground: #F0EDE8;
+  --card: #1A1A24;
+  --card-foreground: #F0EDE8;
+  --popover: #13131A;
+  --popover-foreground: #F0EDE8;
+  --primary: #D4A843;
+  --primary-foreground: #0A0A0F;
+  --secondary: #13131A;
+  --secondary-foreground: #F0EDE8;
+  --muted: #1A1A24;
+  --muted-foreground: #8B8B9E;
+  --accent: #1A1A24;
+  --accent-foreground: #F0EDE8;
+  --destructive: #E63946;
+  --destructive-foreground: #F0EDE8;
+  --border: #2A2A38;
+  --input: #2A2A38;
+  --ring: #D4A843;
   
   /* Sidebar */
-  --sidebar: oklch(0.98 0.005 250);
-  --sidebar-foreground: oklch(0.145 0.01 250);
-  --sidebar-primary: oklch(0.45 0.18 270);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.94 0.02 270);
-  --sidebar-accent-foreground: oklch(0.25 0.05 270);
-  --sidebar-border: oklch(0.91 0.005 250);
-  --sidebar-ring: oklch(0.55 0.15 270);
+  --sidebar: #13131A;
+  --sidebar-foreground: #F0EDE8;
+  --sidebar-primary: #D4A843;
+  --sidebar-primary-foreground: #0A0A0F;
+  --sidebar-accent: #1A1A24;
+  --sidebar-accent-foreground: #F0EDE8;
+  --sidebar-border: #2A2A38;
+  --sidebar-ring: #D4A843;
 }
 
 /* ========================================
-   Dark Mode (Primary Design)
+   Light Mode
    ======================================== */
-.dark {
-  /* Base colors - Deep blue-black */
-  --background: oklch(0.13 0.015 270);
-  --foreground: oklch(0.95 0.01 250);
+.light {
+  --jstar-bg: #FAFAFA;
+  --jstar-surface: #F4F4F5;
+  --jstar-card: #FFFFFF;
+  --jstar-border: #E4E4E7;
+  --jstar-text: #0A0A0F;
+  --jstar-muted: #71717A;
+  --jstar-brass: #B8860B;
+  --jstar-brass-light: #DAA520;
+  --jstar-cyan: #0891B2;
+  --jstar-purple: #7C3AED;
+  --jstar-ruby: #DC2626;
+  --jstar-film: #EA580C;
   
-  /* Card & Popover - Elevated surfaces */
-  --card: oklch(0.17 0.015 270);
-  --card-foreground: oklch(0.95 0.01 250);
-  --popover: oklch(0.17 0.015 270);
-  --popover-foreground: oklch(0.95 0.01 250);
+  /* shadcn compatibility */
+  --background: #FAFAFA;
+  --foreground: #0A0A0F;
+  --card: #FFFFFF;
+  --card-foreground: #0A0A0F;
+  --popover: #FFFFFF;
+  --popover-foreground: #0A0A0F;
+  --primary: #B8860B;
+  --primary-foreground: #FAFAFA;
+  --secondary: #F4F4F5;
+  --secondary-foreground: #0A0A0F;
+  --muted: #F4F4F5;
+  --muted-foreground: #71717A;
+  --accent: #F4F4F5;
+  --accent-foreground: #0A0A0F;
+  --destructive: #DC2626;
+  --destructive-foreground: #FAFAFA;
+  --border: #E4E4E7;
+  --input: #E4E4E7;
+  --ring: #B8860B;
   
-  /* Primary - Soft violet for dark */
-  --primary: oklch(0.75 0.15 280);
-  --primary-foreground: oklch(0.13 0.01 270);
-  
-  /* Secondary - Elevated surface */
-  --secondary: oklch(0.22 0.02 270);
-  --secondary-foreground: oklch(0.92 0.01 250);
-  
-  /* Muted - Subtle surface */
-  --muted: oklch(0.20 0.015 270);
-  --muted-foreground: oklch(0.60 0.02 250);
-  
-  /* Accent - Vibrant violet highlight */
-  --accent: oklch(0.25 0.04 280);
-  --accent-foreground: oklch(0.92 0.02 280);
-  
-  /* Destructive - Soft red */
-  --destructive: oklch(0.65 0.20 25);
-  --destructive-foreground: oklch(0.99 0 0);
-  
-  /* Borders & Inputs */
-  --border: oklch(0.28 0.02 270);
-  --input: oklch(0.28 0.02 270);
-  --ring: oklch(0.65 0.15 280);
-  
-  /* Chart palette - brighter for dark */
-  --chart-1: oklch(0.70 0.18 270);
-  --chart-2: oklch(0.70 0.15 200);
-  --chart-3: oklch(0.70 0.12 150);
-  --chart-4: oklch(0.75 0.10 50);
-  --chart-5: oklch(0.70 0.20 320);
-  
-  /* Sidebar - darker than background */
-  --sidebar: oklch(0.10 0.015 270);
-  --sidebar-foreground: oklch(0.95 0.01 250);
-  --sidebar-primary: oklch(0.70 0.15 280);
-  --sidebar-primary-foreground: oklch(0.13 0.01 270);
-  --sidebar-accent: oklch(0.18 0.03 280);
-  --sidebar-accent-foreground: oklch(0.92 0.02 280);
-  --sidebar-border: oklch(0.25 0.02 270);
-  --sidebar-ring: oklch(0.65 0.15 280);
+  --sidebar: #F4F4F5;
+  --sidebar-foreground: #0A0A0F;
+  --sidebar-primary: #B8860B;
+  --sidebar-primary-foreground: #FAFAFA;
+  --sidebar-accent: #FFFFFF;
+  --sidebar-accent-foreground: #0A0A0F;
+  --sidebar-border: #E4E4E7;
+  --sidebar-ring: #B8860B;
 }
 
 /* ========================================
@@ -188,141 +175,406 @@
   }
   
   body {
-    @apply bg-background text-foreground;
-    font-variation-settings: "opsz" auto;
+    @apply bg-jstar-bg text-jstar-text;
+    font-family: var(--font-body), sans-serif;
+    overflow-x: hidden;
   }
   
-  /* Smooth focus ring transition */
-  *:focus-visible {
-    @apply outline-2 outline-offset-2 outline-ring/50 transition-[outline-color] duration-150;
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading), sans-serif;
   }
 }
 
 /* ========================================
-   Typography Scale
+   Grain Overlay Effect
    ======================================== */
-@layer base {
-  h1 {
-    @apply text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl;
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ========================================
+   Glass Effect
+   ======================================== */
+.glass {
+  background: rgba(26, 26, 36, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.light .glass {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* ========================================
+   Navigation Link Underline
+   ======================================== */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 1px;
+  bottom: -2px;
+  left: 0;
+  background-color: var(--jstar-brass);
+  transition: width 0.3s;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ========================================
+   Gradient Text
+   ======================================== */
+.text-gradient {
+  background: linear-gradient(135deg, #F0EDE8 0%, #D4A843 50%, #00D4FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.light .text-gradient {
+  background: linear-gradient(135deg, #0A0A0F 0%, #B8860B 50%, #0891B2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ========================================
+   Cube Animation (Rubik's Cube)
+   ======================================== */
+.cube-scene {
+  width: 40px;
+  height: 40px;
+  perspective: 200px;
+  transform: scale(0.8);
+}
+
+.cube {
+  width: 40px;
+  height: 40px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: cubeRotate 8s infinite linear;
+}
+
+.cube__face {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  padding: 2px;
+}
+
+.cube__face span {
+  border-radius: 1px;
+  background: inherit;
+  filter: brightness(0.85);
+}
+
+.cube__face--front {
+  background: rgba(229, 57, 53, 0.8);
+  transform: translateZ(20px);
+}
+
+.cube__face--back {
+  background: rgba(255, 152, 0, 0.8);
+  transform: rotateY(180deg) translateZ(20px);
+}
+
+.cube__face--right {
+  background: rgba(33, 150, 243, 0.8);
+  transform: rotateY(90deg) translateZ(20px);
+}
+
+.cube__face--left {
+  background: rgba(76, 175, 80, 0.8);
+  transform: rotateY(-90deg) translateZ(20px);
+}
+
+.cube__face--top {
+  background: rgba(255, 255, 255, 0.85);
+  transform: rotateX(90deg) translateZ(20px);
+}
+
+.cube__face--bottom {
+  background: rgba(255, 235, 59, 0.8);
+  transform: rotateX(-90deg) translateZ(20px);
+}
+
+@keyframes cubeRotate {
+  0% {
+    transform: rotateX(-20deg) rotateY(0)
   }
-  
-  h2 {
-    @apply text-3xl font-semibold tracking-tight md:text-4xl;
-  }
-  
-  h3 {
-    @apply text-2xl font-semibold tracking-tight;
-  }
-  
-  h4 {
-    @apply text-xl font-semibold;
-  }
-  
-  p {
-    @apply leading-7;
-  }
-  
-  /* Inline code */
-  code:not(pre code) {
-    @apply rounded-md bg-muted px-1.5 py-0.5 font-mono text-sm;
-  }
-  
-  /* Code blocks */
-  pre {
-    @apply overflow-x-auto rounded-lg border bg-muted/50 p-4;
-  }
-  
-  pre code {
-    @apply bg-transparent p-0;
+  100% {
+    transform: rotateX(-20deg) rotateY(360deg)
   }
 }
 
 /* ========================================
-   Animation Tokens
+   Music Note Float Animation
+   ======================================== */
+.music-note {
+  position: absolute;
+  font-size: 1rem;
+  color: var(--jstar-brass);
+  opacity: 0;
+  animation: noteFloat 4s ease-in-out infinite;
+}
+
+@keyframes noteFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(0) rotate(0deg);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-60px) rotate(15deg);
+  }
+}
+
+/* ========================================
+   Code Cursor Blink
+   ======================================== */
+.code-type .cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--jstar-cyan);
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0
+  }
+}
+
+/* ========================================
+   Film Strip Animation
+   ======================================== */
+.film-strip {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  background: #1A1A24;
+  border: 1px solid #333;
+  border-radius: 2px;
+  animation: filmScroll 6s linear infinite;
+}
+
+.film-frame {
+  width: 12px;
+  height: 10px;
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+@keyframes filmScroll {
+  0% {
+    transform: translateX(0)
+  }
+  100% {
+    transform: translateX(-50%)
+  }
+}
+
+/* ========================================
+   Saxophone Glow Animation
+   ======================================== */
+.sax-glow {
+  animation: saxPulse 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 5px rgba(212, 168, 67, 0.4));
+}
+
+@keyframes saxPulse {
+  50% {
+    filter: drop-shadow(0 0 10px rgba(212, 168, 67, 0.6));
+  }
+}
+
+/* ========================================
+   Floating Icon Container
+   ======================================== */
+.float-icon {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ========================================
+   Tag Chip Hover
+   ======================================== */
+.tag-chip {
+  transition: all 0.2s;
+}
+
+.tag-chip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* ========================================
+   Admin Sidebar Active State
+   ======================================== */
+.nav-item.active {
+  background: rgba(212, 168, 67, 0.1);
+  color: #D4A843;
+  border-right: 3px solid #D4A843;
+}
+
+/* ========================================
+   Prose Customization for Blog Posts
+   ======================================== */
+.prose-jstar h2 {
+  font-family: var(--font-heading), sans-serif;
+  color: var(--jstar-text);
+  font-size: 2rem;
+  margin-top: 3rem;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.prose-jstar h3 {
+  font-family: var(--font-heading), sans-serif;
+  color: var(--jstar-text);
+  font-size: 1.5rem;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.prose-jstar p {
+  color: var(--jstar-text);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  font-size: 1.125rem;
+  font-weight: 300;
+}
+
+.prose-jstar ul {
+  list-style-type: none;
+  padding-left: 0;
+  margin-bottom: 2rem;
+}
+
+.prose-jstar li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: #CDCDD6;
+}
+
+.prose-jstar li::before {
+  content: '★';
+  color: var(--jstar-brass);
+  position: absolute;
+  left: 0;
+  font-size: 0.7em;
+  top: 0.4em;
+}
+
+.prose-jstar blockquote {
+  border-left: 4px solid var(--jstar-brass);
+  padding-left: 1.5rem;
+  font-style: italic;
+  color: #CDCDD6;
+  margin: 2rem 0;
+  background: rgba(212, 168, 67, 0.05);
+  padding: 1.5rem;
+  border-radius: 0 8px 8px 0;
+}
+
+.prose-jstar code {
+  font-family: var(--font-mono), monospace;
+  color: var(--jstar-cyan);
+  background: rgba(0, 212, 255, 0.1);
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.prose-jstar pre {
+  background: var(--jstar-surface);
+  border: 1px solid var(--jstar-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  overflow-x: auto;
+  margin: 2rem 0;
+  position: relative;
+}
+
+.prose-jstar pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-size: 0.9rem;
+}
+
+/* Light mode prose adjustments */
+.light .prose-jstar li {
+  color: #3F3F46;
+}
+
+.light .prose-jstar blockquote {
+  background: rgba(184, 134, 11, 0.05);
+}
+
+.light .prose-jstar code {
+  background: rgba(8, 145, 178, 0.1);
+}
+
+/* ========================================
+   Utility Classes
    ======================================== */
 @layer utilities {
-  /* Fade in animation */
-  .animate-fade-in {
-    animation: fade-in 0.3s ease-out;
+  /* Container widths */
+  .container-blog {
+    @apply mx-auto max-w-6xl px-6;
   }
   
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
+  .container-prose {
+    @apply mx-auto max-w-4xl px-6;
   }
   
-  /* Slide up animation */
-  .animate-slide-up {
-    animation: slide-up 0.3s ease-out;
+  .container-narrow {
+    @apply mx-auto max-w-3xl px-6;
   }
   
-  @keyframes slide-up {
-    from {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  /* Hover effects */
+  .hover-lift {
+    @apply transition-transform duration-300 hover:-translate-y-2;
   }
   
-  /* Scale in animation */
-  .animate-scale-in {
-    animation: scale-in 0.2s ease-out;
+  .hover-glow-brass {
+    @apply transition-shadow duration-300 hover:shadow-[0_0_20px_rgba(212,168,67,0.4)];
   }
   
-  @keyframes scale-in {
-    from {
-      opacity: 0;
-      transform: scale(0.95);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-  
-  /* Stagger animation for lists */
-  .animate-stagger > * {
-    animation: slide-up 0.3s ease-out backwards;
-  }
-  
-  .animate-stagger > *:nth-child(1) { animation-delay: 0ms; }
-  .animate-stagger > *:nth-child(2) { animation-delay: 50ms; }
-  .animate-stagger > *:nth-child(3) { animation-delay: 100ms; }
-  .animate-stagger > *:nth-child(4) { animation-delay: 150ms; }
-  .animate-stagger > *:nth-child(5) { animation-delay: 200ms; }
-  .animate-stagger > *:nth-child(6) { animation-delay: 250ms; }
-  .animate-stagger > *:nth-child(7) { animation-delay: 300ms; }
-  .animate-stagger > *:nth-child(8) { animation-delay: 350ms; }
-  
-  /* Transition utilities */
-  .transition-fast {
-    @apply transition-all duration-150 ease-out;
-  }
-  
-  .transition-normal {
-    @apply transition-all duration-200 ease-out;
-  }
-  
-  .transition-slow {
-    @apply transition-all duration-300 ease-out;
-  }
-}
-
-/* ========================================
-   Custom Scrollbar
-   ======================================== */
-@layer utilities {
-  /* Webkit browsers */
+  /* Custom scrollbar */
   .scrollbar-thin {
     scrollbar-width: thin;
-    scrollbar-color: var(--border) transparent;
+    scrollbar-color: var(--jstar-border) transparent;
   }
   
   .scrollbar-thin::-webkit-scrollbar {
@@ -335,15 +587,14 @@
   }
   
   .scrollbar-thin::-webkit-scrollbar-thumb {
-    background: var(--border);
+    background: var(--jstar-border);
     border-radius: 4px;
   }
   
   .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-    background: var(--muted-foreground);
+    background: var(--jstar-muted);
   }
   
-  /* Hide scrollbar but keep functionality */
   .scrollbar-hide {
     -ms-overflow-style: none;
     scrollbar-width: none;
@@ -352,66 +603,28 @@
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
   }
-}
-
-/* ========================================
-   Layout Utilities
-   ======================================== */
-@layer utilities {
-  /* Container with max-width */
-  .container-narrow {
-    @apply mx-auto max-w-3xl px-4 md:px-6 lg:px-8;
+  
+  /* Line clamp */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
   
-  .container-wide {
-    @apply mx-auto max-w-7xl px-4 md:px-6 lg:px-8;
-  }
-  
-  /* Prose container for blog content */
-  .prose-container {
-    @apply mx-auto max-w-2xl;
-  }
-  
-  /* Glass effect */
-  .glass {
-    @apply bg-background/80 backdrop-blur-md;
-  }
-  
-  /* Gradient text */
-  .gradient-text {
-    @apply bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent;
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 }
 
 /* ========================================
-   Interactive States
-   ======================================== */
-@layer utilities {
-  /* Hover lift effect */
-  .hover-lift {
-    @apply transition-transform duration-200 hover:-translate-y-0.5;
-  }
-  
-  /* Active press effect */
-  .active-scale {
-    @apply transition-transform duration-100 active:scale-[0.98];
-  }
-  
-  /* Focus ring for interactive elements */
-  .focus-ring {
-    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
-  }
-}
-
-/* ========================================
-   Selection & Highlight
+   Selection
    ======================================== */
 ::selection {
-  background-color: oklch(0.75 0.15 280 / 0.3);
-}
-
-.dark ::selection {
-  background-color: oklch(0.65 0.15 280 / 0.4);
+  background-color: rgba(212, 168, 67, 0.3);
 }
 
 /* ========================================
@@ -420,6 +633,10 @@
 @media print {
   body {
     @apply bg-white text-black;
+  }
+  
+  .grain::after {
+    display: none;
   }
   
   .no-print {
