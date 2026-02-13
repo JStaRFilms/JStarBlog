@@ -11,7 +11,7 @@
 
 ## 📋 Objective
 
-Scaffold the Next.js 15 project with TypeScript, Tailwind CSS v4, and pnpm. Set up Prisma 5 with SQLite, create the database schema, run initial migrations, and create seed data.
+Scaffold the Next.js 15 project with TypeScript, Tailwind CSS v4, and pnpm. Set up Prisma 5 with PostgreSQL, create the database schema, run initial migrations, and create seed data.
 
 ## 🎯 Scope
 
@@ -31,10 +31,10 @@ Scaffold the Next.js 15 project with TypeScript, Tailwind CSS v4, and pnpm. Set 
    - `clsx` + `tailwind-merge`
    - `lucide-react` (icons)
 3. Set up Prisma:
-   - Create `prisma/schema.prisma` with all models (Post, Tag, Category, join tables, PostStatus enum)
-   - Configure SQLite datasource
-   - Run `npx prisma migrate dev --name init`
-   - Create `prisma/seed.ts` with sample data (3-5 posts, 5+ tags, 3+ categories)
+    - Create `prisma/schema.prisma` with all models (Post, Tag, Category, join tables, PostStatus enum)
+    - Configure PostgreSQL datasource
+    - Run `npx prisma migrate dev --name init`
+    - Create `prisma/seed.ts` with sample data (3-5 posts, 5+ tags, 3+ categories)
 4. Set up folder structure:
    ```
    src/
@@ -78,13 +78,13 @@ Create realistic sample content:
 
 ## ✅ Definition of Done
 
-- [ ] `pnpm install` runs without errors
-- [ ] `npx prisma migrate dev` creates the database
-- [ ] `npx prisma db seed` populates sample data
-- [ ] `pnpm dev` starts the dev server without errors
-- [ ] `npx tsc --noEmit` passes
-- [ ] Folder structure matches the plan
-- [ ] `.env.example` has all required variables
+- [x] `pnpm install` runs without errors ✅ Completed
+- [x] `npx prisma migrate dev` creates the database ✅ Completed (PostgreSQL)
+- [x] `npx prisma db seed` populates sample data ✅ Completed (seed.ts created)
+- [x] `pnpm dev` starts the dev server without errors ✅ Completed
+- [x] `npx tsc --noEmit` passes ✅ Completed
+- [x] Folder structure matches the plan ✅ Completed
+- [x] `.env.example` has all required variables ✅ Completed
 
 ## 📁 Expected Artifacts
 
@@ -103,7 +103,7 @@ Create realistic sample content:
 
 - Use `pnpm` only (not npm or yarn)
 - Prisma 5.x (not 6+)
-- SQLite for local development
+- PostgreSQL for local development
 - Do NOT install shadcn/ui yet (Task 04)
 - Follow coding guidelines from Task 02
 

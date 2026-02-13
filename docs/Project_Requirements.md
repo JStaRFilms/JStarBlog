@@ -8,7 +8,7 @@
 
 **Name:** J-Star Blog
 **Mission:** Build a full-stack Notion-style blog platform with a block-based rich text editor, admin dashboard, public blog view, and complete feature set — no feature left behind.
-**Tech Stack:** Next.js 15 (App Router), TypeScript, Tailwind CSS v4, shadcn/ui, TipTap v2, Prisma 5, SQLite (dev) / Neon PostgreSQL (prod), next-themes, nuqs, Shiki, Vitest, Playwright
+**Tech Stack:** Next.js 15 (App Router), TypeScript, Tailwind CSS v4, shadcn/ui, TipTap v2, Prisma 5, PostgreSQL (local & prod), next-themes, nuqs, Shiki, Vitest, Playwright
 **Package Manager:** pnpm
 **Authentication:** None — admin is open access
 **Deployment:** Local development only

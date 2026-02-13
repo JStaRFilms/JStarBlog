@@ -2,7 +2,7 @@
 
 **Session ID:** orch-20260212-233000
 **Created:** 2026-02-12T23:30:00+01:00
-**Status:** Planning — Awaiting User Approval
+**Status:** In Progress — Phase 2: Foundation
 
 ---
 
@@ -22,7 +22,7 @@ Build a **Notion-style blog platform** from scratch — a full-stack Next.js app
 | **Framework** | Next.js 15 (App Router) | Your standard stack. RSC-first, Server Actions for mutations |
 | **Rich Text Editor** | TipTap v2 | Most extensible block-based editor. Notion-style slash commands, markdown, embeds, code blocks all via extensions |
 | **Content Storage** | TipTap JSON in DB | Enables re-rendering, editor undo/redo, content migration. Render HTML on-demand |
-| **ORM** | Prisma 5 | As required. SQLite (dev) → Neon PostgreSQL (prod) |
+| **ORM** | Prisma 5 | As required. PostgreSQL (local & prod) |
 | **Component Library** | shadcn/ui | Tailwind-native, customizable, composable |
 | **Code Highlighting** | Shiki | Server-rendered, better themes than highlight.js, Next.js native support |
 | **Theme** | next-themes | Industry standard for Next.js dark/light mode |
@@ -285,12 +285,19 @@ Phase 6:                       ▼
 ---
 
 ## Progress
-- [x] Phase 1: Planning
-- [ ] Phase 2: Foundation
+- [x] Phase 1: Planning ✅
+- [-] Phase 2: Foundation (Task 03 complete, Task 04 next)
 - [ ] Phase 3: Core Admin Features
 - [ ] Phase 4: Public Blog
 - [ ] Phase 5: Nice-to-Have Features
 - [ ] Phase 6: Quality & Documentation
+
+### Completed Tasks
+| # | Task | Status | Result |
+|---|------|--------|--------|
+| 01 | PRD + Project Requirements | ✅ Complete | `completed/01_prd_and_requirements.task.md` |
+| 02 | Coding Guidelines | ✅ Complete | `completed/02_coding_guidelines.task.md` |
+| 03 | Scaffold Next.js + Prisma + DB | ✅ Complete | `completed/03_scaffold_and_db.result.md` |
 
 ---
 

@@ -42,7 +42,7 @@ Create the Project Requirements Document (PRD) and `docs/Project_Requirements.md
 ### Tech Stack (Decided)
 - Next.js 15 App Router, TypeScript, Tailwind CSS, shadcn/ui
 - TipTap v2 (rich text editor)
-- Prisma 5 (SQLite dev / Neon PostgreSQL prod)
+- Prisma 5 (PostgreSQL local & prod)
 - Server Actions for mutations, Route Handlers for reads
 - next-themes, nuqs, Shiki, Vitest, Playwright
 
