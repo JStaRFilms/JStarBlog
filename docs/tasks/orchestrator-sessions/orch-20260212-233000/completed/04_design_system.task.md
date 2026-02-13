@@ -74,15 +74,15 @@ Set up shadcn/ui, configure the design system (colors, typography, spacing), cre
 
 ## ✅ Definition of Done
 
-- [ ] shadcn/ui initialized with all listed components
-- [ ] Custom color palette defined in CSS variables
-- [ ] Dark/light mode toggle works across all layouts
-- [ ] Admin layout with functional sidebar navigation
-- [ ] Public layout with navbar and footer
-- [ ] Mobile responsive (sidebar collapses, nav adapts)
-- [ ] `npx tsc --noEmit` passes
-- [ ] `pnpm dev` shows styled layouts
-- [ ] Design feels premium, not generic
+- [x] shadcn/ui initialized with all listed components
+- [x] Custom color palette defined in CSS variables
+- [x] Dark/light mode toggle works across all layouts
+- [x] Admin layout with functional sidebar navigation
+- [x] Public layout with navbar and footer
+- [x] Mobile responsive (sidebar collapses, nav adapts)
+- [x] `npx tsc --noEmit` passes
+- [x] `pnpm dev` shows styled layouts
+- [x] Design feels premium, not generic
 
 ## 📁 Expected Artifacts
 

@@ -286,7 +286,7 @@ Phase 6:                       ▼
 
 ## Progress
 - [x] Phase 1: Planning ✅
-- [-] Phase 2: Foundation (Task 03 complete, Task 04 next)
+- [x] Phase 2: Foundation ✅
 - [ ] Phase 3: Core Admin Features
 - [ ] Phase 4: Public Blog
 - [ ] Phase 5: Nice-to-Have Features
@@ -298,6 +298,7 @@ Phase 6:                       ▼
 | 01 | PRD + Project Requirements | ✅ Complete | `completed/01_prd_and_requirements.task.md` |
 | 02 | Coding Guidelines | ✅ Complete | `completed/02_coding_guidelines.task.md` |
 | 03 | Scaffold Next.js + Prisma + DB | ✅ Complete | `completed/03_scaffold_and_db.result.md` |
+| 04 | Design System (shadcn/ui, theme, layouts) | ✅ Complete | `completed/04_design_system.result.md` |
 
 ---
 
