@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search — J-Star Blog</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        jstar: {
+                            bg: '#0A0A0F', surface: '#13131A', card: '#1A1A24', border: '#2A2A38',
+                            text: '#F0EDE8', muted: '#8B8B9E', brass: '#D4A843', brassLight: '#F5C960',
+                            cyan: '#00D4FF', purple: '#7C3AED', ruby: '#E63946', film: '#FF6B35',
+                        }
+                    },
+                    fontFamily: { heading: ['Syne', 'sans-serif'], body: ['Manrope', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: #0A0A0F;
+            color: #F0EDE8;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Syne', sans-serif;
+        }
+
+        .grain::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: #D4A843;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .glass {
+            background: rgba(26, 26, 36, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+    </style>
+</head>
+
+<body class="grain min-h-screen flex flex-col">
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 w-full z-50 bg-jstar-bg/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="home.html" class="flex items-center gap-2 group">
+                <div
+                    class="w-8 h-8 rounded-lg bg-gradient-to-br from-jstar-brass/20 to-jstar-purple/20 border border-white/10 flex items-center justify-center group-hover:border-jstar-brass/50 transition-colors">
+                    <span class="font-heading font-bold text-jstar-brass">J★</span>
+                </div>
+                <span class="font-heading font-bold tracking-tight">J-Star Blog</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-jstar-muted">
+                <a href="home.html" class="nav-link hover:text-jstar-text transition-colors">Home</a>
+                <a href="tags.html" class="nav-link hover:text-jstar-text transition-colors">Topics</a>
+                <a href="#" class="nav-link hover:text-jstar-text transition-colors">About</a>
+            </div>
+            <button
+                class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4 text-jstar-brass" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- SEARCH HEADER -->
+    <header class="pt-32 pb-12 max-w-4xl mx-auto px-6 text-center">
+        <h1 class="text-4xl md:text-5xl font-heading font-bold mb-8">Search the archive</h1>
+
+        <!-- SEARCH INPUT -->
+        <div class="relative max-w-2xl mx-auto">
+            <svg class="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-jstar-muted" fill="none"
+                stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input type="text" value="react state management" autofocus
+                class="w-full bg-jstar-surface border border-jstar-border rounded-2xl pl-14 pr-6 py-4 text-lg text-jstar-text placeholder-white/20 focus:outline-none focus:border-jstar-brass focus:ring-2 focus:ring-jstar-brass/20 transition-all font-body">
+            <kbd
+                class="absolute right-5 top-1/2 -translate-y-1/2 text-xs text-jstar-muted bg-jstar-bg border border-jstar-border px-2 py-1 rounded font-mono">ESC</kbd>
+        </div>
+
+        <!-- QUICK FILTERS -->
+        <div class="flex items-center justify-center gap-3 mt-6">
+            <span class="text-xs text-jstar-muted">Filter:</span>
+            <button
+                class="px-3 py-1 rounded-full bg-jstar-brass/10 border border-jstar-brass/30 text-jstar-brass text-xs font-mono cursor-pointer hover:bg-jstar-brass/20 transition-colors">All</button>
+            <button
+                class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-jstar-muted text-xs font-mono cursor-pointer hover:bg-white/10 transition-colors">code</button>
+            <button
+                class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-jstar-muted text-xs font-mono cursor-pointer hover:bg-white/10 transition-colors">music</button>
+            <button
+                class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-jstar-muted text-xs font-mono cursor-pointer hover:bg-white/10 transition-colors">film</button>
+        </div>
+    </header>
+
+    <!-- RESULTS -->
+    <section class="max-w-4xl mx-auto px-6 mb-24">
+        <div class="flex items-center justify-between mb-8">
+            <p class="text-sm text-jstar-muted">Found <span class="text-white font-bold">7 results</span> for "<span
+                    class="text-jstar-brass">react state management</span>"</p>
+            <select
+                class="bg-jstar-surface border border-jstar-border rounded-lg px-3 py-1.5 text-xs text-jstar-muted focus:outline-none cursor-pointer">
+                <option>Most relevant</option>
+                <option>Newest</option>
+                <option>Oldest</option>
+            </select>
+        </div>
+
+        <!-- RESULT LIST (Horizontal cards for search) -->
+        <div class="space-y-4">
+            <!-- Result 1 -->
+            <article
+                class="glass rounded-xl p-6 flex gap-6 hover:border-jstar-brass/30 transition-all duration-300 group cursor-pointer">
+                <div
+                    class="w-32 h-24 rounded-lg bg-gradient-to-br from-jstar-cyan/30 to-black flex-shrink-0 overflow-hidden hidden sm:block">
+                    <div
+                        class="w-full h-full bg-[url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center opacity-50 group-hover:opacity-70 transition-opacity">
+                    </div>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span
+                            class="px-2 py-0.5 bg-jstar-cyan/10 border border-jstar-cyan/20 text-jstar-cyan rounded text-xs font-mono">code</span>
+                        <span
+                            class="px-2 py-0.5 bg-jstar-brass/10 border border-jstar-brass/20 text-jstar-brass rounded text-xs font-mono">music</span>
+                    </div>
+                    <h3 class="text-lg font-heading font-bold mb-1 group-hover:text-jstar-brass transition-colors">
+                        Algorithmic Jazz: Chaos Theory in React <mark
+                            class="bg-jstar-brass/20 text-jstar-brass rounded px-1">State Management</mark></h3>
+                    <p class="text-sm text-jstar-muted line-clamp-2">How improvisational techniques can help us build
+                        more resilient, adaptive UI systems. Moving beyond rigid <mark
+                            class="bg-jstar-brass/20 text-jstar-brass rounded px-0.5">state</mark> machines into fluid,
+                        responsive interfaces.</p>
+                    <div class="flex items-center gap-4 mt-3 text-xs text-jstar-muted">
+                        <span>Feb 12, 2026</span>
+                        <span>12 min read</span>
+                        <span>4.2k views</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Result 2 -->
+            <article
+                class="glass rounded-xl p-6 flex gap-6 hover:border-jstar-brass/30 transition-all duration-300 group cursor-pointer">
+                <div
+                    class="w-32 h-24 rounded-lg bg-gradient-to-br from-jstar-purple/30 to-black flex-shrink-0 overflow-hidden hidden sm:block">
+                    <div
+                        class="w-full h-full bg-[url('https://images.unsplash.com/photo-1623282033815-40b05d96c903?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center opacity-50 group-hover:opacity-70 transition-opacity">
+                    </div>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span
+                            class="px-2 py-0.5 bg-jstar-cyan/10 border border-jstar-cyan/20 text-jstar-cyan rounded text-xs font-mono">code</span>
+                    </div>
+                    <h3 class="text-lg font-heading font-bold mb-1 group-hover:text-jstar-brass transition-colors">
+                        Next.js 15 Server Actions: <mark
+                            class="bg-jstar-brass/20 text-jstar-brass rounded px-1">State</mark> Without the Boilerplate
+                    </h3>
+                    <p class="text-sm text-jstar-muted line-clamp-2">A deep dive into mutations without API routes. How
+                        server actions simplify <mark class="bg-jstar-brass/20 text-jstar-brass rounded px-0.5">state
+                            management</mark> patterns.</p>
+                    <div class="flex items-center gap-4 mt-3 text-xs text-jstar-muted">
+                        <span>Jan 28, 2026</span>
+                        <span>10 min read</span>
+                        <span>1.8k views</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Result 3 -->
+            <article
+                class="glass rounded-xl p-6 flex gap-6 hover:border-jstar-brass/30 transition-all duration-300 group cursor-pointer">
+                <div
+                    class="w-32 h-24 rounded-lg bg-gradient-to-br from-jstar-cyan/30 to-black flex-shrink-0 overflow-hidden hidden sm:block">
+                    <div
+                        class="w-full h-full bg-[url('https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=1000&auto=format&fit=crop')] bg-cover bg-center opacity-50 group-hover:opacity-70 transition-opacity">
+                    </div>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span
+                            class="px-2 py-0.5 bg-jstar-cyan/10 border border-jstar-cyan/20 text-jstar-cyan rounded text-xs font-mono">code</span>
+                    </div>
+                    <h3 class="text-lg font-heading font-bold mb-1 group-hover:text-jstar-brass transition-colors">
+                        Zustand vs Jotai vs <mark class="bg-jstar-brass/20 text-jstar-brass rounded px-1">React</mark>
+                        Context</h3>
+                    <p class="text-sm text-jstar-muted line-clamp-2">Comparing modern <mark
+                            class="bg-jstar-brass/20 text-jstar-brass rounded px-0.5">state management</mark> solutions
+                        for real-world applications.</p>
+                    <div class="flex items-center gap-4 mt-3 text-xs text-jstar-muted">
+                        <span>Jan 15, 2026</span>
+                        <span>8 min read</span>
+                        <span>3.1k views</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <!-- PAGINATION -->
+        <div class="flex items-center justify-center gap-2 mt-12">
+            <button
+                class="w-10 h-10 rounded-lg bg-jstar-brass text-jstar-bg font-bold text-sm cursor-pointer">1</button>
+            <button
+                class="w-10 h-10 rounded-lg bg-white/5 text-jstar-muted hover:bg-white/10 text-sm cursor-pointer transition-colors">2</button>
+            <button
+                class="w-10 h-10 rounded-lg bg-white/5 text-jstar-muted hover:bg-white/10 text-sm cursor-pointer transition-colors">
+                <svg class="w-4 h-4 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/5 bg-black/20 pt-16 pb-8">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <p class="text-jstar-muted text-sm">J<span class="text-jstar-brass">★</span>Star Blog Design System v1.0</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

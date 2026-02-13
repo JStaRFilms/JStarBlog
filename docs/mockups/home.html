@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home — J-Star Blog</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        jstar: {
+                            bg: '#0A0A0F',
+                            surface: '#13131A',
+                            card: '#1A1A24',
+                            border: '#2A2A38',
+                            text: '#F0EDE8',
+                            muted: '#8B8B9E',
+                            brass: '#D4A843',
+                            brassLight: '#F5C960',
+                            cyan: '#00D4FF',
+                            purple: '#7C3AED',
+                            ruby: '#E63946',
+                            film: '#FF6B35',
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Syne', 'sans-serif'],
+                        body: ['Manrope', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* COPY OF STYLES FROM DESIGN SYSTEM */
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: #0A0A0F;
+            color: #F0EDE8;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Syne', sans-serif;
+        }
+
+        .grain::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* ANIMATIONS */
+        .cube-scene {
+            width: 40px;
+            height: 40px;
+            perspective: 200px;
+            transform: scale(0.8);
+        }
+
+        .cube {
+            width: 40px;
+            height: 40px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: cubeRotate 8s infinite linear;
+        }
+
+        .cube__face {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            padding: 2px;
+        }
+
+        .cube__face span {
+            border-radius: 1px;
+            background: inherit;
+            filter: brightness(0.85);
+        }
+
+        .cube__face--front {
+            background: rgba(229, 57, 53, 0.8);
+            transform: translateZ(20px);
+        }
+
+        .cube__face--back {
+            background: rgba(255, 152, 0, 0.8);
+            transform: rotateY(180deg) translateZ(20px);
+        }
+
+        .cube__face--right {
+            background: rgba(33, 150, 243, 0.8);
+            transform: rotateY(90deg) translateZ(20px);
+        }
+
+        .cube__face--left {
+            background: rgba(76, 175, 80, 0.8);
+            transform: rotateY(-90deg) translateZ(20px);
+        }
+
+        .cube__face--top {
+            background: rgba(255, 255, 255, 0.85);
+            transform: rotateX(90deg) translateZ(20px);
+        }
+
+        .cube__face--bottom {
+            background: rgba(255, 235, 59, 0.8);
+            transform: rotateX(-90deg) translateZ(20px);
+        }
+
+        @keyframes cubeRotate {
+            0% {
+                transform: rotateX(-20deg) rotateY(0)
+            }
+
+            100% {
+                transform: rotateX(-20deg) rotateY(360deg)
+            }
+        }
+
+        .music-note {
+            position: absolute;
+            font-size: 1rem;
+            color: #D4A843;
+            opacity: 0;
+            animation: noteFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes noteFloat {
+            0% {
+                opacity: 0;
+                transform: translateY(0) rotate(0deg);
+            }
+
+            20% {
+                opacity: 0.9;
+            }
+
+            80% {
+                opacity: 0.5;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-60px) rotate(15deg);
+            }
+        }
+
+        .code-type .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background: #00D4FF;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0
+            }
+        }
+
+        .film-strip {
+            display: flex;
+            gap: 2px;
+            padding: 2px;
+            background: #1A1A24;
+            border: 1px solid #333;
+            border-radius: 2px;
+            animation: filmScroll 6s linear infinite;
+        }
+
+        .film-frame {
+            width: 12px;
+            height: 10px;
+            border-radius: 1px;
+            flex-shrink: 0;
+        }
+
+        @keyframes filmScroll {
+            0% {
+                transform: translateX(0)
+            }
+
+            100% {
+                transform: translateX(-50%)
+            }
+        }
+
+        .sax-glow {
+            animation: saxPulse 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 5px rgba(212, 168, 67, 0.4));
+        }
+
+        @keyframes saxPulse {
+            50% {
+                filter: drop-shadow(0 0 10px rgba(212, 168, 67, 0.6));
+            }
+        }
+
+        .float-icon {
+            position: absolute;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .glass {
+            background: rgba(26, 26, 36, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: #D4A843;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Gradient Text */
+        .text-gradient {
+            background: linear-gradient(135deg, #F0EDE8 0%, #D4A843 50%, #00D4FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+
+<body class="grain min-h-screen flex flex-col">
+
+    <!-- NAVBAR -->
+    <nav
+        class="fixed top-0 w-full z-50 transition-all duration-300 bg-jstar-bg/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="home.html" class="flex items-center gap-2 group">
+                <div
+                    class="w-8 h-8 rounded-lg bg-gradient-to-br from-jstar-brass/20 to-jstar-purple/20 border border-white/10 flex items-center justify-center group-hover:border-jstar-brass/50 transition-colors">
+                    <span class="font-heading font-bold text-jstar-brass">J★</span>
+                </div>
+                <span class="font-heading font-bold tracking-tight">J-Star Blog</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-jstar-muted">
+                <a href="home.html" class="nav-link text-jstar-text">Home</a>
+                <a href="tags.html" class="nav-link hover:text-jstar-text transition-colors">Topics</a>
+                <a href="#" class="nav-link hover:text-jstar-text transition-colors">About</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="relative hidden sm:block">
+                    <input type="text" placeholder="Search..."
+                        class="bg-jstar-surface border border-white/5 rounded-full px-4 py-1.5 text-sm w-48 focus:w-64 transition-all focus:border-jstar-brass/50 focus:outline-none text-jstar-text placeholder-white/20">
+                    <svg class="w-4 h-4 absolute right-3 top-2 text-white/20" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </div>
+                <button
+                    class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors">
+                    <svg class="w-4 h-4 text-jstar-brass" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative pt-32 pb-20 overflow-hidden">
+        <!-- Floating Background Elements -->
+        <div class="absolute inset-0 pointer-events-none">
+            <!-- Sax -->
+            <div class="float-icon right-[15%] top-[20%] opacity-20" style="animation-delay:0s">
+                <svg class="sax-glow w-24 h-32 text-jstar-brass" viewBox="0 0 40 50" fill="currentColor">
+                    <path
+                        d="M20 2c-1 0-2 .5-2 1.5v8c0 1 .5 2 1.5 2.5l3 1.5c1 .5 1.5 1.5 1.5 2.5v4c0 2-1 4-3 5l-4 2c-2 1-3 3-3 5v6c0 3 2 6 5 7.5 1.5.8 3 1.5 4.5 1.5h1c2 0 4-1.5 4-3.5V36c0-2-1-3.5-2.5-4.5L22 29c-1-.5-1.5-1.5-1.5-2.5v-3c0-1 .5-2 1.5-2.5l2-1c2-1 3.5-3 3.5-5v-5c0-2-1-3.5-2.5-4.5L22 3.5C21.5 2.5 20.5 2 20 2z" />
+                    <circle cx="24" cy="44" r="3.5" />
+                </svg>
+            </div>
+            <!-- Cube -->
+            <div class="float-icon left-[10%] top-[25%] opacity-30" style="animation-duration:8s">
+                <div class="cube-scene">
+                    <div class="cube">
+                        <div class="cube__face cube__face--front">
+                            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <div class="cube__face cube__face--back">
+                            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <div class="cube__face cube__face--right">
+                            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <div class="cube__face cube__face--left">
+                            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <div class="cube__face cube__face--top">
+                            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <div class="cube__face cube__face--bottom">
+                            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Code -->
+            <div class="float-icon left-[20%] bottom-[20%] opacity-20 font-mono text-jstar-cyan text-4xl"
+                style="animation-delay:2s">
+                <span class="opacity-50">&lt;/&gt;</span>
+            </div>
+            <!-- Film -->
+            <div class="float-icon right-[25%] bottom-[15%] opacity-20" style="animation-delay:1.5s">
+                <div class="w-32 overflow-hidden transform -rotate-12">
+                    <div class="film-strip">
+                        <div class="film-frame bg-white/20"></div>
+                        <div class="film-frame bg-white/10"></div>
+                        <div class="film-frame bg-white/20"></div>
+                        <div class="film-frame bg-white/10"></div>
+                        <div class="film-frame bg-white/20"></div>
+                        <div class="film-frame bg-white/10"></div>
+                        <div class="film-frame bg-white/20"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Music -->
+            <div class="float-icon left-[50%] top-[15%]">
+                <span class="music-note" style="left:0">♪</span><span class="music-note"
+                    style="left:20px;animation-delay:1s">♫</span>
+            </div>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+            <div
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-jstar-brass mb-6 hover:bg-white/10 transition-colors cursor-default">
+                <span class="w-2 h-2 rounded-full bg-jstar-cyan animate-pulse"></span>
+                OPEN TO COLLABORATION
+            </div>
+            <h1 class="text-6xl md:text-7xl font-heading font-extrabold tracking-tight mb-6 leading-tight">
+                The Creative <br />
+                <span class="text-gradient">Constellation</span>
+            </h1>
+            <p class="text-xl text-jstar-muted max-w-2xl mx-auto mb-10 font-body leading-relaxed">
+                Explorer of code, sound, and story. Documenting the journey through full-stack architecture, jazz
+                improvisation, and the art of the cube.
+            </p>
+            <div class="flex items-center justify-center gap-4">
+                <a href="#featured"
+                    class="px-8 py-3.5 bg-jstar-brass text-jstar-bg font-heading font-bold rounded-xl hover:shadow-[0_0_20px_rgba(212,168,67,0.4)] hover:-translate-y-1 transition-all">Read
+                    Latest</a>
+                <a href="#"
+                    class="px-8 py-3.5 bg-white/5 border border-white/10 text-white font-heading font-bold rounded-xl hover:bg-white/10 hover:-translate-y-1 transition-all">My
+                    Portfolio</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- FEATURED POST -->
+    <section id="featured" class="max-w-6xl mx-auto px-6 mb-20 relative z-10">
+        <div class="flex items-end justify-between mb-8">
+            <h2 class="text-3xl font-heading font-bold flex items-center gap-3">
+                <span class="text-jstar-brass">★</span> Featured Story
+            </h2>
+        </div>
+
+        <article
+            class="glass rounded-3xl overflow-hidden grid md:grid-cols-2 group cursor-pointer hover:border-jstar-brass/30 transition-all duration-500 shadow-2xl">
+            <div class="relative h-64 md:h-auto overflow-hidden">
+                <div
+                    class="absolute inset-0 bg-gradient-to-br from-jstar-purple via-jstar-bg to-jstar-cyan opacity-80 mix-blend-overlay">
+                </div>
+                <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2070&auto=format&fit=crop"
+                    alt="Featured"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-60 group-hover:opacity-80">
+                <div class="absolute top-6 left-6 flex gap-2">
+                    <span
+                        class="px-3 py-1 bg-black/60 backdrop-blur text-white text-xs font-mono rounded-full border border-white/10">code</span>
+                    <span
+                        class="px-3 py-1 bg-black/60 backdrop-blur text-white text-xs font-mono rounded-full border border-white/10">music</span>
+                </div>
+            </div>
+            <div class="p-8 md:p-12 flex flex-col justify-center relative">
+                <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                    <svg class="w-32 h-32" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                    </svg>
+                </div>
+                <div class="flex items-center gap-3 text-sm text-jstar-brass font-mono mb-4">
+                    <span>Feb 12, 2026</span>
+                    <span class="w-1 h-1 rounded-full bg-white/20"></span>
+                    <span>12 min read</span>
+                </div>
+                <h3
+                    class="text-3xl md:text-4xl font-heading font-bold mb-4 leading-tight group-hover:text-jstar-brass transition-colors">
+                    Algorithmic Jazz: Chaos Theory in React State Management
+                </h3>
+                <p class="text-jstar-muted text-lg leading-relaxed mb-8">
+                    How improvisational techniques can help us build more resilient, adaptive UI systems. Moving beyond
+                    rigid state machines into fluid, responsive interfaces.
+                </p>
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-jstar-brass to-jstar-purple p-[2px]">
+                        <div
+                            class="w-full h-full rounded-full bg-jstar-surface flex items-center justify-center font-heading font-bold text-xs">
+                            JS</div>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-jstar-text">John Star</p>
+                        <p class="text-xs text-jstar-muted font-mono">Full Stack Architect</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <!-- RECENT POSTS -->
+    <section class="max-w-6xl mx-auto px-6 mb-24 relative z-10">
+        <div class="flex items-center justify-between mb-10">
+            <h2 class="text-2xl font-heading font-bold">Recent transmissions</h2>
+            <a href="#"
+                class="text-sm font-mono text-jstar-brass hover:text-white transition-colors flex items-center gap-2">
+                View archive <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+            </a>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Post Card 1 -->
+            <article
+                class="glass rounded-xl overflow-hidden hover:-translate-y-2 hover:shadow-xl hover:border-jstar-cyan/30 transition-all duration-300 group cursor-pointer flex flex-col h-full">
+                <div class="h-48 bg-gradient-to-br from-jstar-cyan/20 to-black relative overflow-hidden">
+                    <div
+                        class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=1000&auto=format&fit=crop')] bg-cover bg-center opacity-40 group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <span
+                        class="absolute top-4 left-4 bg-black/60 backdrop-blur border border-white/10 text-jstar-cyan text-xs font-mono px-2 py-1 rounded">code</span>
+                </div>
+                <div class="p-6 flex flex-col flex-1">
+                    <h3 class="text-xl font-heading font-bold mb-3 group-hover:text-jstar-cyan transition-colors">The
+                        Perfect Terminal Setup</h3>
+                    <p class="text-sm text-jstar-muted mb-6 flex-1">Configuring Zsh, tmux, and Neovim for maximum flow
+                        state productivity.</p>
+                    <div
+                        class="flex items-center justify-between text-xs text-jstar-muted border-t border-white/5 pt-4">
+                        <span>Feb 10, 2026</span>
+                        <span class="flex items-center gap-1"><svg class="w-3 h-3" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg> 5 min</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Post Card 2 -->
+            <article
+                class="glass rounded-xl overflow-hidden hover:-translate-y-2 hover:shadow-xl hover:border-jstar-ruby/30 transition-all duration-300 group cursor-pointer flex flex-col h-full">
+                <div class="h-48 bg-gradient-to-br from-jstar-ruby/20 to-black relative overflow-hidden">
+                    <div
+                        class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1539593395743-7da5ee10ff07?q=80&w=1000&auto=format&fit=crop')] bg-cover bg-center opacity-40 group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <span
+                        class="absolute top-4 left-4 bg-black/60 backdrop-blur border border-white/10 text-jstar-ruby text-xs font-mono px-2 py-1 rounded">puzzles</span>
+                </div>
+                <div class="p-6 flex flex-col flex-1">
+                    <h3 class="text-xl font-heading font-bold mb-3 group-hover:text-jstar-ruby transition-colors">
+                        Solving the 4x4 Blindfolded</h3>
+                    <p class="text-sm text-jstar-muted mb-6 flex-1">Memory techniques and parity algorithms for big
+                        cubes.</p>
+                    <div
+                        class="flex items-center justify-between text-xs text-jstar-muted border-t border-white/5 pt-4">
+                        <span>Feb 08, 2026</span>
+                        <span class="flex items-center gap-1"><svg class="w-3 h-3" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg> 8 min</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Post Card 3 -->
+            <article
+                class="glass rounded-xl overflow-hidden hover:-translate-y-2 hover:shadow-xl hover:border-jstar-film/30 transition-all duration-300 group cursor-pointer flex flex-col h-full">
+                <div class="h-48 bg-gradient-to-br from-jstar-film/20 to-black relative overflow-hidden">
+                    <div
+                        class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=1000&auto=format&fit=crop')] bg-cover bg-center opacity-40 group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <span
+                        class="absolute top-4 left-4 bg-black/60 backdrop-blur border border-white/10 text-jstar-film text-xs font-mono px-2 py-1 rounded">film</span>
+                </div>
+                <div class="p-6 flex flex-col flex-1">
+                    <h3 class="text-xl font-heading font-bold mb-3 group-hover:text-jstar-film transition-colors">Color
+                        Grading in DaVinci Resolve</h3>
+                    <p class="text-sm text-jstar-muted mb-6 flex-1">Creating the teal and orange look without destroying
+                        skin tones.</p>
+                    <div
+                        class="flex items-center justify-between text-xs text-jstar-muted border-t border-white/5 pt-4">
+                        <span>Feb 05, 2026</span>
+                        <span class="flex items-center gap-1"><svg class="w-3 h-3" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg> 15 min</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/5 bg-black/20 pt-16 pb-8 relative z-10">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div
+                            class="w-8 h-8 rounded-lg bg-gradient-to-br from-jstar-brass/20 to-jstar-purple/20 border border-white/10 flex items-center justify-center">
+                            <span class="font-heading font-bold text-jstar-brass">J★</span>
+                        </div>
+                        <span class="font-heading font-bold tracking-tight text-xl">J-Star Blog</span>
+                    </div>
+                    <p class="text-jstar-muted text-sm leading-relaxed max-w-sm">
+                        A digital garden cultivating ideas at the intersection of technology, art, and storytelling.
+                        <br /><br />
+                        Built with Next.js, Tailwind, and too much coffee.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white mb-6">Explore</h4>
+                    <ul class="space-y-4 text-sm text-jstar-muted">
+                        <li><a href="#" class="hover:text-jstar-brass transition-colors">Code</a></li>
+                        <li><a href="#" class="hover:text-jstar-brass transition-colors">Music</a></li>
+                        <li><a href="#" class="hover:text-jstar-brass transition-colors">Filmmaking</a></li>
+                        <li><a href="#" class="hover:text-jstar-brass transition-colors">Puzzles</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white mb-6">Connect</h4>
+                    <div class="flex gap-4">
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-jstar-brass hover:text-black transition-all">
+                            <!-- Twitter/X -->
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white hover:text-black transition-all">
+                            <!-- GitHub -->
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path fill-rule="evenodd"
+                                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-white/30 font-mono">
+                <p>&copy; 2026 John Star. All rights reserved.</p>
+                <div class="flex gap-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition-colors">Privacy</a>
+                    <a href="#" class="hover:text-white transition-colors">RSS</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

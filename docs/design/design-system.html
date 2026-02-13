@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>J-Star Blog — Design System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            jstar: {
+              bg: '#0A0A0F',
+              surface: '#13131A',
+              card: '#1A1A24',
+              border: '#2A2A38',
+              text: '#F0EDE8',
+              muted: '#8B8B9E',
+              brass: '#D4A843',
+              brassLight: '#F5C960',
+              cyan: '#00D4FF',
+              purple: '#7C3AED',
+              ruby: '#E63946',
+              film: '#FF6B35',
+            }
+          },
+          fontFamily: {
+            heading: ['Syne', 'sans-serif'],
+            body: ['Manrope', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Manrope', sans-serif; background: #0A0A0F; color: #F0EDE8; }
+    h1,h2,h3,h4,h5,h6 { font-family: 'Syne', sans-serif; }
+
+    /* ===== GRAIN OVERLAY ===== */
+    .grain::after {
+      content:''; position:fixed; inset:0; z-index:9999; pointer-events:none; opacity:0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ===== RUBIK'S CUBE ===== */
+    .cube-scene { width:50px; height:50px; perspective:200px; }
+    .cube {
+      width:50px; height:50px; position:relative;
+      transform-style:preserve-3d;
+      animation: cubeRotate 8s infinite linear;
+    }
+    .cube__face {
+      position:absolute; width:50px; height:50px;
+      border:2px solid rgba(255,255,255,0.15);
+      display:grid; grid-template-columns:repeat(3,1fr); gap:2px; padding:2px;
+    }
+    .cube__face span { border-radius:2px; }
+    .cube__face--front  { background:rgba(229,57,53,0.8); transform:translateZ(25px); }
+    .cube__face--back   { background:rgba(255,152,0,0.8); transform:rotateY(180deg) translateZ(25px); }
+    .cube__face--right  { background:rgba(33,150,243,0.8); transform:rotateY(90deg) translateZ(25px); }
+    .cube__face--left   { background:rgba(76,175,80,0.8); transform:rotateY(-90deg) translateZ(25px); }
+    .cube__face--top    { background:rgba(255,255,255,0.85); transform:rotateX(90deg) translateZ(25px); }
+    .cube__face--bottom { background:rgba(255,235,59,0.8); transform:rotateX(-90deg) translateZ(25px); }
+    .cube__face span { background:inherit; filter:brightness(0.85); }
+    .cube__face span:nth-child(5) { filter:brightness(1.1); }
+    @keyframes cubeRotate { 0%{transform:rotateX(-20deg) rotateY(0)} 100%{transform:rotateX(-20deg) rotateY(360deg)} }
+
+    /* ===== MUSIC NOTES ===== */
+    .music-note {
+      position:absolute; font-size:1.2rem; color:#D4A843; opacity:0;
+      animation: noteFloat 4s ease-in-out infinite;
+    }
+    .music-note:nth-child(1) { left:10%; animation-delay:0s; }
+    .music-note:nth-child(2) { left:40%; animation-delay:1.2s; font-size:0.9rem; }
+    .music-note:nth-child(3) { left:70%; animation-delay:2.4s; font-size:1.5rem; }
+    @keyframes noteFloat {
+      0% { opacity:0; transform:translateY(0) rotate(0deg); }
+      20% { opacity:0.9; }
+      80% { opacity:0.5; }
+      100% { opacity:0; transform:translateY(-80px) rotate(15deg); }
+    }
+
+    /* ===== CODE TYPING ===== */
+    .code-type { font-family:'JetBrains Mono',monospace; color:#00D4FF; white-space:nowrap; overflow:hidden; }
+    .code-type .cursor { display:inline-block; width:2px; height:1em; background:#00D4FF; animation:blink 1s step-end infinite; vertical-align:text-bottom; margin-left:2px; }
+    @keyframes blink { 50%{opacity:0} }
+    .code-type .text { display:inline-block; animation:typing 3s steps(12) infinite; overflow:hidden; max-width:0; }
+    @keyframes typing { 0%{max-width:0} 40%{max-width:12ch} 80%{max-width:12ch} 100%{max-width:0} }
+
+    /* ===== FILM STRIP ===== */
+    .film-strip {
+      display:flex; gap:3px; padding:4px 2px;
+      background:#1A1A24; border:2px solid #333;
+      border-radius:3px; animation:filmScroll 6s linear infinite;
+    }
+    .film-strip::before, .film-strip::after {
+      content:''; display:block; width:100%; height:6px; position:absolute;
+      background:repeating-linear-gradient(90deg,#333 0 4px,transparent 4px 8px);
+    }
+    .film-strip::before { top:0; } .film-strip::after { bottom:0; }
+    .film-frame { width:20px; height:15px; border-radius:1px; flex-shrink:0; }
+    @keyframes filmScroll { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+    /* ===== SAX SILHOUETTE ===== */
+    .sax-glow {
+      color:#D4A843; filter:drop-shadow(0 0 8px rgba(212,168,67,0.4));
+      animation:saxPulse 3s ease-in-out infinite;
+    }
+    @keyframes saxPulse { 0%,100%{filter:drop-shadow(0 0 8px rgba(212,168,67,0.3));opacity:0.8} 50%{filter:drop-shadow(0 0 16px rgba(212,168,67,0.6));opacity:1} }
+
+    /* ===== FLOATING ICONS ===== */
+    .float-icon {
+      position:absolute; z-index:2;
+      animation: floatGentle 6s ease-in-out infinite;
+    }
+    .float-icon:nth-child(odd) { animation-duration:7s; }
+    .float-icon:nth-child(3n) { animation-duration:5s; animation-delay:1s; }
+    @keyframes floatGentle {
+      0%,100%{ transform:translateY(0) rotate(0deg); }
+      50%{ transform:translateY(-12px) rotate(3deg); }
+    }
+
+    /* ===== GLOW LINE ===== */
+    .glow-line {
+      height:1px; background:linear-gradient(90deg,transparent,#D4A843,#00D4FF,#7C3AED,transparent);
+      opacity:0.5;
+    }
+
+    /* ===== GLASSMORPHISM ===== */
+    .glass {
+      background:rgba(26,26,36,0.6); backdrop-filter:blur(12px);
+      border:1px solid rgba(255,255,255,0.06); border-radius:16px;
+    }
+
+    /* ===== SECTION ===== */
+    .ds-section { padding:3rem 0; border-bottom:1px solid #2A2A38; }
+    .ds-section:last-child { border-bottom:none; }
+    .swatch { width:80px; height:80px; border-radius:12px; display:flex; align-items:flex-end; padding:6px; font-size:0.65rem; font-family:'JetBrains Mono',monospace; }
+
+    /* ===== REDUCED MOTION ===== */
+    @media(prefers-reduced-motion:reduce) {
+      .cube,.music-note,.code-type .text,.film-strip,.sax-glow,.float-icon { animation:none!important; }
+      .code-type .text { max-width:12ch; }
+      .music-note { opacity:0.7; transform:none; }
+    }
+  </style>
+</head>
+<body class="grain min-h-screen">
+<div class="max-w-6xl mx-auto px-6 py-12">
+
+  <!-- HEADER -->
+  <header class="mb-16 text-center">
+    <h1 class="text-5xl font-heading font-extrabold tracking-tight mb-3">
+      J<span class="text-jstar-brass">★</span>Star Blog
+    </h1>
+    <p class="text-jstar-muted text-lg font-body">Design System — <span class="text-jstar-cyan font-mono text-sm">v1.0</span></p>
+    <div class="glow-line mt-6 mx-auto max-w-md"></div>
+  </header>
+
+  <!-- 1. ANIMATED PASSION ICONS -->
+  <section class="ds-section">
+    <h2 class="text-3xl font-heading font-bold mb-2">Animated Passion Icons</h2>
+    <p class="text-jstar-muted mb-8">CSS-only animated elements representing John's creative passions. These float around the hero section.</p>
+
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-8 items-center justify-items-center">
+      <!-- Rubik's Cube -->
+      <div class="text-center">
+        <div class="cube-scene mx-auto mb-3">
+          <div class="cube">
+            <div class="cube__face cube__face--front"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="cube__face cube__face--back"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="cube__face cube__face--right"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="cube__face cube__face--left"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="cube__face cube__face--top"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="cube__face cube__face--bottom"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+        </div>
+        <span class="text-xs text-jstar-muted">Rubik's Cube</span>
+      </div>
+
+      <!-- Music Notes -->
+      <div class="text-center">
+        <div class="relative w-20 h-16 mx-auto mb-3">
+          <span class="music-note">♪</span>
+          <span class="music-note">♫</span>
+          <span class="music-note">♩</span>
+        </div>
+        <span class="text-xs text-jstar-muted">Music Notes</span>
+      </div>
+
+      <!-- Saxophone -->
+      <div class="text-center">
+        <div class="mb-3">
+          <svg class="sax-glow mx-auto" width="40" height="50" viewBox="0 0 40 50" fill="currentColor">
+            <path d="M20 2c-1 0-2 .5-2 1.5v8c0 1 .5 2 1.5 2.5l3 1.5c1 .5 1.5 1.5 1.5 2.5v4c0 2-1 4-3 5l-4 2c-2 1-3 3-3 5v6c0 3 2 6 5 7.5 1.5.8 3 1.5 4.5 1.5h1c2 0 4-1.5 4-3.5V36c0-2-1-3.5-2.5-4.5L22 29c-1-.5-1.5-1.5-1.5-2.5v-3c0-1 .5-2 1.5-2.5l2-1c2-1 3.5-3 3.5-5v-5c0-2-1-3.5-2.5-4.5L22 3.5C21.5 2.5 20.5 2 20 2z"/>
+            <circle cx="24" cy="44" r="3.5"/>
+          </svg>
+        </div>
+        <span class="text-xs text-jstar-muted">Saxophone</span>
+      </div>
+
+      <!-- Code -->
+      <div class="text-center">
+        <div class="code-type text-xl mb-3 h-10 flex items-center justify-center">
+          &lt;<span class="text">J★Star /</span>&gt;<span class="cursor"></span>
+        </div>
+        <span class="text-xs text-jstar-muted">Code</span>
+      </div>
+
+      <!-- Film Strip -->
+      <div class="text-center">
+        <div class="relative overflow-hidden w-24 h-8 mx-auto mb-3 rounded">
+          <div class="film-strip absolute inset-0 items-center">
+            <div class="film-frame bg-jstar-film/60"></div>
+            <div class="film-frame bg-jstar-brass/40"></div>
+            <div class="film-frame bg-jstar-purple/50"></div>
+            <div class="film-frame bg-jstar-cyan/40"></div>
+            <div class="film-frame bg-jstar-ruby/50"></div>
+            <div class="film-frame bg-jstar-film/60"></div>
+            <div class="film-frame bg-jstar-brass/40"></div>
+            <div class="film-frame bg-jstar-purple/50"></div>
+            <div class="film-frame bg-jstar-cyan/40"></div>
+            <div class="film-frame bg-jstar-ruby/50"></div>
+          </div>
+        </div>
+        <span class="text-xs text-jstar-muted">Filmmaking</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. COLOR PALETTE -->
+  <section class="ds-section">
+    <h2 class="text-3xl font-heading font-bold mb-2">Color Palette</h2>
+    <p class="text-jstar-muted mb-8">Dark cinematic base with warm brass and electric accents. Each color maps to a creative passion.</p>
+    <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4">
+      <div><div class="swatch" style="background:#0A0A0F;border:1px solid #2A2A38"><span class="text-jstar-muted">#0A0A0F</span></div><p class="text-xs mt-2 text-jstar-muted">Background</p></div>
+      <div><div class="swatch" style="background:#13131A;border:1px solid #2A2A38"><span class="text-jstar-muted">#13131A</span></div><p class="text-xs mt-2 text-jstar-muted">Surface</p></div>
+      <div><div class="swatch" style="background:#1A1A24;border:1px solid #2A2A38"><span class="text-jstar-muted">#1A1A24</span></div><p class="text-xs mt-2 text-jstar-muted">Card</p></div>
+      <div><div class="swatch" style="background:#D4A843"><span class="text-black/70">#D4A843</span></div><p class="text-xs mt-2 text-jstar-brass">Brass (Sax)</p></div>
+      <div><div class="swatch" style="background:#00D4FF"><span class="text-black/70">#00D4FF</span></div><p class="text-xs mt-2 text-jstar-cyan">Cyan (Code)</p></div>
+      <div><div class="swatch" style="background:#7C3AED"><span class="text-white/70">#7C3AED</span></div><p class="text-xs mt-2 text-jstar-purple">Purple (Creative)</p></div>
+      <div><div class="swatch" style="background:#E63946"><span class="text-white/70">#E63946</span></div><p class="text-xs mt-2 text-jstar-ruby">Ruby (Cube)</p></div>
+      <div><div class="swatch" style="background:#FF6B35"><span class="text-black/70">#FF6B35</span></div><p class="text-xs mt-2 text-jstar-film">Film Orange</p></div>
+      <div><div class="swatch" style="background:#F0EDE8"><span class="text-black/70">#F0EDE8</span></div><p class="text-xs mt-2 text-jstar-text">Text</p></div>
+      <div><div class="swatch" style="background:#8B8B9E"><span class="text-black/70">#8B8B9E</span></div><p class="text-xs mt-2 text-jstar-muted">Muted</p></div>
+      <div><div class="swatch" style="background:#2A2A38"><span class="text-jstar-muted">#2A2A38</span></div><p class="text-xs mt-2 text-jstar-muted">Border</p></div>
+      <div><div class="swatch bg-gradient-to-br from-jstar-brass via-jstar-cyan to-jstar-purple"><span class="text-white/80">Gradient</span></div><p class="text-xs mt-2 text-jstar-muted">Accent Grad</p></div>
+    </div>
+  </section>
+
+  <!-- 3. TYPOGRAPHY -->
+  <section class="ds-section">
+    <h2 class="text-3xl font-heading font-bold mb-2">Typography</h2>
+    <p class="text-jstar-muted mb-8">Syne for headings (bold, avant-garde). Manrope for body (clean, readable). JetBrains Mono for code.</p>
+    <div class="space-y-6">
+      <div>
+        <span class="text-xs text-jstar-brass font-mono">H1 — Syne 800</span>
+        <h1 class="text-5xl font-heading font-extrabold tracking-tight">The Creative Constellation</h1>
+      </div>
+      <div>
+        <span class="text-xs text-jstar-brass font-mono">H2 — Syne 700</span>
+        <h2 class="text-3xl font-heading font-bold">Building with Code & Craft</h2>
+      </div>
+      <div>
+        <span class="text-xs text-jstar-brass font-mono">H3 — Syne 600</span>
+        <h3 class="text-2xl font-heading font-semibold">Latest Compositions</h3>
+      </div>
+      <div>
+        <span class="text-xs text-jstar-brass font-mono">H4 — Syne 500</span>
+        <h4 class="text-xl font-heading font-medium">Behind the Scenes</h4>
+      </div>
+      <div class="glow-line my-6"></div>
+      <div>
+        <span class="text-xs text-jstar-cyan font-mono">Body — Manrope 400</span>
+        <p class="text-base font-body leading-relaxed text-jstar-text/90 max-w-2xl">Every line of code tells a story. Every note played is a brushstroke on the canvas of sound. This blog is where all those creative threads interweave — from debugging production servers to improvising over jazz standards.</p>
+      </div>
+      <div>
+        <span class="text-xs text-jstar-cyan font-mono">Body Small — Manrope 400</span>
+        <p class="text-sm text-jstar-muted max-w-2xl">Published 3 days ago · 5 min read · Tagged: music, code</p>
+      </div>
+      <div>
+        <span class="text-xs text-jstar-purple font-mono">Code — JetBrains Mono 400</span>
+        <code class="block bg-jstar-surface p-4 rounded-lg border border-jstar-border font-mono text-sm text-jstar-cyan">const creative = (music, code, film) =&gt; magic();</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CORE COMPONENTS -->
+  <section class="ds-section">
+    <h2 class="text-3xl font-heading font-bold mb-2">Core Components</h2>
+    <p class="text-jstar-muted mb-8">Glassmorphism cards, gradient buttons, and rich interactive states.</p>
+
+    <!-- Buttons -->
+    <h3 class="text-xl font-heading font-semibold mb-4 text-jstar-brass">Buttons</h3>
+    <div class="flex flex-wrap gap-4 mb-10">
+      <button class="px-6 py-3 rounded-xl font-heading font-semibold text-sm bg-gradient-to-r from-jstar-brass to-jstar-brassLight text-jstar-bg cursor-pointer transition-all duration-200 hover:shadow-lg hover:shadow-jstar-brass/20 hover:-translate-y-0.5 active:translate-y-0">Primary</button>
+      <button class="px-6 py-3 rounded-xl font-heading font-semibold text-sm border-2 border-jstar-brass text-jstar-brass cursor-pointer transition-all duration-200 hover:bg-jstar-brass/10">Secondary</button>
+      <button class="px-6 py-3 rounded-xl font-heading font-semibold text-sm bg-jstar-cyan text-jstar-bg cursor-pointer transition-all duration-200 hover:shadow-lg hover:shadow-jstar-cyan/20 hover:-translate-y-0.5">Code Action</button>
+      <button class="px-6 py-3 rounded-xl font-heading font-semibold text-sm bg-jstar-purple text-white cursor-pointer transition-all duration-200 hover:shadow-lg hover:shadow-jstar-purple/20 hover:-translate-y-0.5">Creative</button>
+      <button class="px-6 py-3 rounded-xl font-heading font-semibold text-sm bg-jstar-card text-jstar-muted border border-jstar-border cursor-pointer transition-all duration-200 hover:text-jstar-text hover:border-jstar-brass/30">Ghost</button>
+    </div>
+
+    <!-- Cards -->
+    <h3 class="text-xl font-heading font-semibold mb-4 text-jstar-brass">Blog Post Card</h3>
+    <div class="grid md:grid-cols-3 gap-6 mb-10">
+      <article class="glass rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-jstar-brass/5 hover:border-jstar-brass/20 group">
+        <div class="h-40 bg-gradient-to-br from-jstar-brass/30 via-jstar-purple/20 to-jstar-cyan/30 relative overflow-hidden">
+          <div class="absolute inset-0 bg-jstar-bg/40 group-hover:bg-transparent transition-all duration-500"></div>
+          <span class="absolute top-3 left-3 text-xs font-mono bg-jstar-bg/80 text-jstar-brass px-2 py-1 rounded-full">music</span>
+        </div>
+        <div class="p-5">
+          <h4 class="font-heading font-bold text-lg mb-2 group-hover:text-jstar-brass transition-colors">The Art of Improvisation</h4>
+          <p class="text-sm text-jstar-muted line-clamp-2">What playing saxophone taught me about writing better code...</p>
+          <div class="flex items-center gap-3 mt-4 text-xs text-jstar-muted">
+            <span>Feb 12, 2026</span>
+            <span class="w-1 h-1 rounded-full bg-jstar-border"></span>
+            <span>5 min read</span>
+          </div>
+        </div>
+      </article>
+      <article class="glass rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-jstar-cyan/5 hover:border-jstar-cyan/20 group">
+        <div class="h-40 bg-gradient-to-br from-jstar-cyan/30 via-jstar-bg to-jstar-purple/20 relative overflow-hidden">
+          <div class="absolute inset-0 bg-jstar-bg/40 group-hover:bg-transparent transition-all duration-500"></div>
+          <span class="absolute top-3 left-3 text-xs font-mono bg-jstar-bg/80 text-jstar-cyan px-2 py-1 rounded-full">code</span>
+        </div>
+        <div class="p-5">
+          <h4 class="font-heading font-bold text-lg mb-2 group-hover:text-jstar-cyan transition-colors">Building a Block Editor</h4>
+          <p class="text-sm text-jstar-muted line-clamp-2">Deep dive into TipTap v2 extensions and custom blocks...</p>
+          <div class="flex items-center gap-3 mt-4 text-xs text-jstar-muted">
+            <span>Feb 10, 2026</span>
+            <span class="w-1 h-1 rounded-full bg-jstar-border"></span>
+            <span>8 min read</span>
+          </div>
+        </div>
+      </article>
+      <article class="glass rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-jstar-film/5 hover:border-jstar-film/20 group">
+        <div class="h-40 bg-gradient-to-br from-jstar-film/30 via-jstar-ruby/20 to-jstar-brass/20 relative overflow-hidden">
+          <div class="absolute inset-0 bg-jstar-bg/40 group-hover:bg-transparent transition-all duration-500"></div>
+          <span class="absolute top-3 left-3 text-xs font-mono bg-jstar-bg/80 text-jstar-film px-2 py-1 rounded-full">film</span>
+        </div>
+        <div class="p-5">
+          <h4 class="font-heading font-bold text-lg mb-2 group-hover:text-jstar-film transition-colors">Directing My First Short</h4>
+          <p class="text-sm text-jstar-muted line-clamp-2">Lessons from behind the camera — story, framing, and patience...</p>
+          <div class="flex items-center gap-3 mt-4 text-xs text-jstar-muted">
+            <span>Feb 8, 2026</span>
+            <span class="w-1 h-1 rounded-full bg-jstar-border"></span>
+            <span>6 min read</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Form Elements -->
+    <h3 class="text-xl font-heading font-semibold mb-4 text-jstar-brass">Form Elements</h3>
+    <div class="grid md:grid-cols-2 gap-6 mb-10">
+      <div>
+        <label class="block text-sm font-body text-jstar-muted mb-2">Post Title</label>
+        <input type="text" placeholder="Enter post title..." class="w-full px-4 py-3 bg-jstar-surface border border-jstar-border rounded-xl text-jstar-text placeholder-jstar-muted/50 focus:outline-none focus:border-jstar-brass focus:ring-2 focus:ring-jstar-brass/20 transition-all duration-200 font-body">
+      </div>
+      <div>
+        <label class="block text-sm font-body text-jstar-muted mb-2">Search</label>
+        <div class="relative">
+          <input type="text" placeholder="Search posts..." class="w-full px-4 py-3 pl-10 bg-jstar-surface border border-jstar-border rounded-xl text-jstar-text placeholder-jstar-muted/50 focus:outline-none focus:border-jstar-cyan focus:ring-2 focus:ring-jstar-cyan/20 transition-all duration-200 font-body">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-jstar-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-body text-jstar-muted mb-2">Excerpt</label>
+        <textarea rows="3" placeholder="Write a short excerpt..." class="w-full px-4 py-3 bg-jstar-surface border border-jstar-border rounded-xl text-jstar-text placeholder-jstar-muted/50 focus:outline-none focus:border-jstar-brass focus:ring-2 focus:ring-jstar-brass/20 transition-all duration-200 font-body resize-none"></textarea>
+      </div>
+      <div>
+        <label class="block text-sm font-body text-jstar-muted mb-2">Tags</label>
+        <div class="flex flex-wrap gap-2 p-3 bg-jstar-surface border border-jstar-border rounded-xl">
+          <span class="px-3 py-1 bg-jstar-brass/15 text-jstar-brass rounded-full text-xs font-mono cursor-pointer hover:bg-jstar-brass/25 transition-colors">music ×</span>
+          <span class="px-3 py-1 bg-jstar-cyan/15 text-jstar-cyan rounded-full text-xs font-mono cursor-pointer hover:bg-jstar-cyan/25 transition-colors">code ×</span>
+          <span class="px-3 py-1 bg-jstar-film/15 text-jstar-film rounded-full text-xs font-mono cursor-pointer hover:bg-jstar-film/25 transition-colors">film ×</span>
+          <span class="text-jstar-muted text-xs self-center">+ add tag</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navbar Preview -->
+    <h3 class="text-xl font-heading font-semibold mb-4 text-jstar-brass">Navigation</h3>
+    <nav class="glass rounded-2xl px-6 py-4 flex items-center justify-between mb-6">
+      <div class="flex items-center gap-2">
+        <span class="text-xl font-heading font-extrabold">J<span class="text-jstar-brass">★</span></span>
+        <span class="text-sm font-heading font-semibold tracking-wide">Star Blog</span>
+      </div>
+      <div class="hidden md:flex items-center gap-6 text-sm font-body text-jstar-muted">
+        <a href="#" class="hover:text-jstar-text transition-colors cursor-pointer">Home</a>
+        <a href="#" class="hover:text-jstar-text transition-colors cursor-pointer">Tags</a>
+        <a href="#" class="hover:text-jstar-text transition-colors cursor-pointer">About</a>
+        <button class="w-8 h-8 rounded-lg bg-jstar-surface border border-jstar-border flex items-center justify-center cursor-pointer hover:border-jstar-brass/30 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+      </div>
+    </nav>
+  </section>
+
+  <!-- 5. SPACING & LAYOUT -->
+  <section class="ds-section">
+    <h2 class="text-3xl font-heading font-bold mb-2">Spacing & Borders</h2>
+    <div class="grid md:grid-cols-2 gap-8">
+      <div>
+        <h3 class="text-lg font-heading font-semibold mb-4 text-jstar-brass">Spacing Scale</h3>
+        <div class="space-y-3">
+          <div class="flex items-center gap-3"><div class="w-1 h-4 bg-jstar-cyan rounded-full"></div><span class="text-xs font-mono text-jstar-muted w-16">4px</span><span class="text-xs text-jstar-muted">xs — tight gaps</span></div>
+          <div class="flex items-center gap-3"><div class="w-2 h-4 bg-jstar-cyan rounded-full"></div><span class="text-xs font-mono text-jstar-muted w-16">8px</span><span class="text-xs text-jstar-muted">sm — icon gaps</span></div>
+          <div class="flex items-center gap-3"><div class="w-4 h-4 bg-jstar-cyan rounded-full"></div><span class="text-xs font-mono text-jstar-muted w-16">16px</span><span class="text-xs text-jstar-muted">md — standard padding</span></div>
+          <div class="flex items-center gap-3"><div class="w-6 h-4 bg-jstar-cyan rounded-full"></div><span class="text-xs font-mono text-jstar-muted w-16">24px</span><span class="text-xs text-jstar-muted">lg — section padding</span></div>
+          <div class="flex items-center gap-3"><div class="w-8 h-4 bg-jstar-cyan rounded-full"></div><span class="text-xs font-mono text-jstar-muted w-16">32px</span><span class="text-xs text-jstar-muted">xl — large gaps</span></div>
+          <div class="flex items-center gap-3"><div class="w-12 h-4 bg-jstar-cyan rounded-full"></div><span class="text-xs font-mono text-jstar-muted w-16">48px</span><span class="text-xs text-jstar-muted">2xl — section margins</span></div>
+          <div class="flex items-center gap-3"><div class="w-16 h-4 bg-jstar-brass rounded-full"></div><span class="text-xs font-mono text-jstar-muted w-16">64px</span><span class="text-xs text-jstar-muted">3xl — hero padding</span></div>
+        </div>
+      </div>
+      <div>
+        <h3 class="text-lg font-heading font-semibold mb-4 text-jstar-brass">Border Radius</h3>
+        <div class="flex flex-wrap gap-4">
+          <div class="w-16 h-16 bg-jstar-card border border-jstar-border rounded flex items-center justify-center text-xs font-mono text-jstar-muted">4px</div>
+          <div class="w-16 h-16 bg-jstar-card border border-jstar-border rounded-lg flex items-center justify-center text-xs font-mono text-jstar-muted">8px</div>
+          <div class="w-16 h-16 bg-jstar-card border border-jstar-border rounded-xl flex items-center justify-center text-xs font-mono text-jstar-muted">12px</div>
+          <div class="w-16 h-16 bg-jstar-card border border-jstar-border rounded-2xl flex items-center justify-center text-xs font-mono text-jstar-muted">16px</div>
+          <div class="w-16 h-16 bg-jstar-card border border-jstar-border rounded-full flex items-center justify-center text-xs font-mono text-jstar-muted">full</div>
+        </div>
+        <h3 class="text-lg font-heading font-semibold mt-8 mb-4 text-jstar-brass">Shadows</h3>
+        <div class="flex flex-wrap gap-4">
+          <div class="w-20 h-20 bg-jstar-card rounded-xl shadow-sm flex items-center justify-center text-xs font-mono text-jstar-muted">sm</div>
+          <div class="w-20 h-20 bg-jstar-card rounded-xl shadow-md flex items-center justify-center text-xs font-mono text-jstar-muted">md</div>
+          <div class="w-20 h-20 bg-jstar-card rounded-xl shadow-lg flex items-center justify-center text-xs font-mono text-jstar-muted">lg</div>
+          <div class="w-20 h-20 bg-jstar-card rounded-xl shadow-xl shadow-jstar-brass/10 flex items-center justify-center text-xs font-mono text-jstar-brass">glow</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. GLOW LINE FOOTER -->
+  <footer class="pt-12 text-center">
+    <div class="glow-line mb-6"></div>
+    <p class="text-jstar-muted text-sm font-body">J<span class="text-jstar-brass">★</span>Star Blog Design System v1.0</p>
+    <p class="text-jstar-muted/50 text-xs mt-1">Built with Tailwind CDN · Syne + Manrope + JetBrains Mono</p>
+  </footer>
+
+</div>
+</body>
+</html>
