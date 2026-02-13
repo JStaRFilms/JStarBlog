@@ -172,6 +172,8 @@
   html {
     @apply scroll-smooth antialiased;
     font-feature-settings: "rlig" 1, "calt" 1;
+    /* Prevent layout shift when scrollbar appears/disappears during theme change */
+    scrollbar-gutter: stable;
   }
   
   body {

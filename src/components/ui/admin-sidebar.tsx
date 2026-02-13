@@ -7,6 +7,7 @@ import { LayoutDashboard, FileEdit, Tag, FolderOpen, ImageIcon, ExternalLink } f
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet'
 import { Menu } from 'lucide-react'
 import { useState } from 'react'
+import { ThemeToggle } from './theme-toggle'
 
 const sidebarLinks = [
     { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
@@ -23,7 +24,7 @@ function SidebarContent({ onLinkClick }: { onLinkClick?: () => void }) {
         <div className="flex flex-col h-full">
             {/* Logo */}
             <div className="h-16 flex items-center px-6 border-b border-jstar-border">
-                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-jstar-brass/20 to-jstar-purple/20 border border-white/10 flex items-center justify-center mr-3">
+                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-jstar-brass/20 to-jstar-purple/20 border border-jstar-border flex items-center justify-center mr-3">
                     <span className="font-heading font-bold text-jstar-brass">J★</span>
                 </div>
                 <span className="font-heading font-bold tracking-tight">Admin</span>
@@ -44,7 +45,7 @@ function SidebarContent({ onLinkClick }: { onLinkClick?: () => void }) {
                                 'flex items-center gap-3 px-6 py-3 text-sm font-medium transition-colors',
                                 isActive
                                     ? 'nav-item active'
-                                    : 'text-jstar-muted hover:text-white hover:bg-white/5'
+                                    : 'text-jstar-muted hover:text-jstar-text hover:bg-white/5'
                             )}
                         >
                             <Icon className="h-5 w-5" />
@@ -54,14 +55,31 @@ function SidebarContent({ onLinkClick }: { onLinkClick?: () => void }) {
                 })}
             </nav>
 
-            {/* User Section */}
-            <div className="p-4 border-t border-jstar-border">
-                <div className="flex items-center gap-3">
+            {/* Bottom Section */}
+            <div className="p-4 border-t border-jstar-border space-y-4">
+                {/* Theme Toggle */}
+                <div className="flex items-center justify-between px-2">
+                    <span className="text-xs text-jstar-muted font-medium">Theme</span>
+                    <ThemeToggle />
+                </div>
+
+                {/* View Blog Link */}
+                <Link
+                    href="/"
+                    target="_blank"
+                    className="flex items-center gap-2 px-2 py-2 text-sm text-jstar-muted hover:text-jstar-brass transition-colors"
+                >
+                    <ExternalLink className="h-4 w-4" />
+                    View Blog
+                </Link>
+
+                {/* User Section */}
+                <div className="flex items-center gap-3 pt-2 border-t border-jstar-border">
                     <div className="w-8 h-8 rounded-full bg-jstar-brass flex items-center justify-center font-bold text-jstar-bg text-xs">
                         JS
                     </div>
                     <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-white truncate">John Star</p>
+                        <p className="text-sm font-medium text-jstar-text truncate">John Star</p>
                         <p className="text-xs text-jstar-muted truncate">john@jstar.com</p>
                     </div>
                 </div>
@@ -93,16 +111,6 @@ export function AdminSidebar() {
                     <SidebarContent onLinkClick={() => setOpen(false)} />
                 </SheetContent>
             </Sheet>
-
-            {/* View Blog Link - Fixed bottom right on mobile */}
-            <Link
-                href="/"
-                target="_blank"
-                className="lg:hidden fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-2 bg-jstar-brass text-jstar-bg rounded-lg font-bold text-sm shadow-lg shadow-jstar-brass/20 hover:bg-jstar-brass-light transition-colors"
-            >
-                <ExternalLink className="h-4 w-4" />
-                View Blog
-            </Link>
         </>
     )
 }

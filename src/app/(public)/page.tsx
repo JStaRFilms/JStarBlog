@@ -105,7 +105,7 @@ export default function Home() {
                         </Link>
                         <Link
                             href="/about"
-                            className="px-8 py-3.5 bg-white/5 border border-white/10 text-white font-heading font-bold rounded-xl hover:bg-white/10 hover:-translate-y-1 transition-all"
+                            className="px-8 py-3.5 bg-jstar-surface border border-jstar-border text-jstar-text font-heading font-bold rounded-xl hover:bg-jstar-surface/80 hover:-translate-y-1 transition-all"
                         >
                             My Portfolio
                         </Link>

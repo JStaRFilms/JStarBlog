@@ -23,13 +23,43 @@ export function generateSlug(text: string): string {
 }
 
 /**
+ * Extracts text from TipTap JSON content
+ */
+function extractTextFromTipTap(node: Record<string, unknown>): string {
+    if (typeof node !== 'object' || node === null) return ''
+    
+    let text = ''
+    
+    if (node.type === 'text' && typeof node.text === 'string') {
+        text = node.text as string
+    }
+    
+    if (Array.isArray(node.content)) {
+        for (const child of node.content) {
+            text += ' ' + extractTextFromTipTap(child as Record<string, unknown>)
+        }
+    }
+    
+    return text
+}
+
+/**
  * Calculates reading time in minutes based on word count
+ * Accepts either a string or TipTap JSON object
  * Average reading speed: 200 words per minute
  */
-export function calculateReadingTime(content: string): number {
+export function calculateReadingTime(content: string | Record<string, unknown>): number {
     const wordsPerMinute = 200
-    const wordCount = content.trim().split(/\s+/).length
-    return Math.ceil(wordCount / wordsPerMinute)
+    let text: string
+    
+    if (typeof content === 'string') {
+        text = content
+    } else {
+        text = extractTextFromTipTap(content)
+    }
+    
+    const wordCount = text.trim().split(/\s+/).filter(Boolean).length
+    return Math.max(1, Math.ceil(wordCount / wordsPerMinute))
 }
 
 /**

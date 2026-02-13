@@ -1,6 +1,3 @@
-/**
- * Zod validation schemas
- * Schemas for API input validation
- */
-
-// Validation schemas will be added in Task 05
+export * from './post.schema'
+export * from './tag.schema'
+export * from './category.schema'

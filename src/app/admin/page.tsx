@@ -7,7 +7,7 @@ export default function AdminDashboard() {
             {/* Header */}
             <header className="flex items-center justify-between mb-8">
                 <div>
-                    <h1 className="text-2xl font-bold text-white">Dashboard</h1>
+                    <h1 className="text-2xl font-bold text-jstar-text">Dashboard</h1>
                     <p className="text-jstar-muted text-sm">Welcome back, creative architect.</p>
                 </div>
                 <Link
@@ -54,8 +54,8 @@ export default function AdminDashboard() {
             {/* Recent Posts Table */}
             <div className="glass rounded-xl overflow-hidden">
                 <div className="px-6 py-4 border-b border-jstar-border flex items-center justify-between">
-                    <h3 className="font-bold text-white">Recent Posts</h3>
-                    <Link href="/admin/posts" className="text-xs text-jstar-brass hover:text-white">
+                    <h3 className="font-bold text-jstar-text">Recent Posts</h3>
+                    <Link href="/admin/posts" className="text-xs text-jstar-brass hover:text-jstar-text">
                         View All
                     </Link>
                 </div>
@@ -72,7 +72,7 @@ export default function AdminDashboard() {
                         </thead>
                         <tbody className="divide-y divide-jstar-border">
                             <tr className="hover:bg-white/5 transition-colors">
-                                <td className="px-6 py-4 font-medium text-white">
+                                <td className="px-6 py-4 font-medium text-jstar-text">
                                     Algorithmic Jazz: Chaos Theory
                                 </td>
                                 <td className="px-6 py-4">
@@ -83,14 +83,14 @@ export default function AdminDashboard() {
                                 <td className="px-6 py-4">Feb 12, 2026</td>
                                 <td className="px-6 py-4">4,231</td>
                                 <td className="px-6 py-4 text-right">
-                                    <Link href="/admin/posts/1/edit" className="text-jstar-muted hover:text-white mx-2">
+                                    <Link href="/admin/posts/1/edit" className="text-jstar-muted hover:text-jstar-text mx-2">
                                         Edit
                                     </Link>
                                     <button className="text-red-400 hover:text-red-300 mx-2">Delete</button>
                                 </td>
                             </tr>
                             <tr className="hover:bg-white/5 transition-colors">
-                                <td className="px-6 py-4 font-medium text-white">
+                                <td className="px-6 py-4 font-medium text-jstar-text">
                                     The Perfect Terminal Setup
                                 </td>
                                 <td className="px-6 py-4">
@@ -101,14 +101,14 @@ export default function AdminDashboard() {
                                 <td className="px-6 py-4">Feb 10, 2026</td>
                                 <td className="px-6 py-4">2,105</td>
                                 <td className="px-6 py-4 text-right">
-                                    <Link href="/admin/posts/2/edit" className="text-jstar-muted hover:text-white mx-2">
+                                    <Link href="/admin/posts/2/edit" className="text-jstar-muted hover:text-jstar-text mx-2">
                                         Edit
                                     </Link>
                                     <button className="text-red-400 hover:text-red-300 mx-2">Delete</button>
                                 </td>
                             </tr>
                             <tr className="hover:bg-white/5 transition-colors">
-                                <td className="px-6 py-4 font-medium text-white">
+                                <td className="px-6 py-4 font-medium text-jstar-text">
                                     Why I Switched Back to Vim
                                 </td>
                                 <td className="px-6 py-4">
@@ -119,7 +119,7 @@ export default function AdminDashboard() {
                                 <td className="px-6 py-4">Feb 08, 2026</td>
                                 <td className="px-6 py-4">-</td>
                                 <td className="px-6 py-4 text-right">
-                                    <Link href="/admin/posts/3/edit" className="text-jstar-muted hover:text-white mx-2">
+                                    <Link href="/admin/posts/3/edit" className="text-jstar-muted hover:text-jstar-text mx-2">
                                         Edit
                                     </Link>
                                     <button className="text-red-400 hover:text-red-300 mx-2">Delete</button>
@@ -157,7 +157,7 @@ function StatCard({
         <div className="glass p-6 rounded-xl relative overflow-hidden group">
             <div className={`absolute right-0 top-0 w-24 h-24 ${colorMap[accentColor]} rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110`}></div>
             <p className="text-jstar-muted text-sm font-medium mb-1">{title}</p>
-            <p className="text-3xl font-heading font-bold text-white">{value}</p>
+            <p className="text-3xl font-heading font-bold text-jstar-text">{value}</p>
             <div className={`mt-4 flex items-center text-xs ${trendUp ? 'text-green-400' : 'text-jstar-muted'}`}>
                 {trendUp && <TrendingUp className="w-3 h-3 mr-1" />}
                 {trend}

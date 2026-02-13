@@ -2,7 +2,6 @@
 
 import { useTheme } from 'next-themes'
 import { Moon, Sun, Monitor } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -11,8 +10,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 
 export function ThemeToggle() {
-    const { setTheme, theme, resolvedTheme } = useTheme()
-    const isDark = resolvedTheme === 'dark'
+    const { setTheme, theme } = useTheme()
 
     return (
         <DropdownMenu>
