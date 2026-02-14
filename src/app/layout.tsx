@@ -31,6 +31,11 @@ export const metadata: Metadata = {
     keywords: ['blog', 'developer', 'programming', 'tech', 'articles', 'creative', 'code', 'music', 'filmmaking'],
     authors: [{ name: 'John Star' }],
     creator: 'John Star',
+    alternates: {
+        types: {
+            'application/rss+xml': '/api/feed',
+        },
+    },
     openGraph: {
         type: 'website',
         locale: 'en_US',

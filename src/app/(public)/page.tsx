@@ -1,7 +1,25 @@
 import Link from 'next/link'
-import { ArrowRight, Clock, Calendar, Star } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import { getAllPosts } from '@/features/posts/services/post.service'
+import { PublicPostCard } from '@/features/posts/components/PublicPostCard'
 
-export default function Home() {
+const accentColors: Array<'cyan' | 'ruby' | 'film' | 'brass' | 'purple'> = [
+    'cyan', 'ruby', 'film', 'brass', 'purple'
+]
+
+export default async function Home() {
+    // Fetch published posts
+    const { posts } = await getAllPosts({
+        status: 'PUBLISHED',
+        limit: 7,
+        sortBy: 'publishedAt',
+        sortOrder: 'desc',
+    })
+
+    // Separate featured post (first one) and recent posts
+    const featuredPost = posts[0]
+    const recentPosts = posts.slice(1, 7)
+
     return (
         <div className="flex flex-col min-h-screen">
             {/* Hero Section */}
@@ -44,7 +62,7 @@ export default function Home() {
 
                     {/* Code */}
                     <div className="float-icon left-[20%] bottom-[20%] opacity-20 font-mono text-jstar-cyan text-4xl" style={{ animationDelay: '2s' }}>
-                        <span className="opacity-50">&lt;/&gt;</span>
+                        <span className="opacity-50">{'</>'}</span>
                     </div>
 
                     {/* Film Strip */}
@@ -121,64 +139,25 @@ export default function Home() {
                     </h2>
                 </div>
 
-                <article className="glass rounded-3xl overflow-hidden grid md:grid-cols-2 group cursor-pointer hover:border-jstar-brass/30 transition-all duration-500 shadow-2xl">
-                    {/* Image */}
-                    <div className="relative h-64 md:h-auto overflow-hidden">
-                        <div className="absolute inset-0 bg-gradient-to-br from-jstar-purple via-jstar-bg to-jstar-cyan opacity-80 mix-blend-overlay"></div>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                            src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2070&auto=format&fit=crop"
-                            alt="Featured"
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-60 group-hover:opacity-80"
-                        />
-                        {/* Tags */}
-                        <div className="absolute top-6 left-6 flex gap-2">
-                            <span className="px-3 py-1 bg-black/60 backdrop-blur text-white text-xs font-mono rounded-full border border-white/10">code</span>
-                            <span className="px-3 py-1 bg-black/60 backdrop-blur text-white text-xs font-mono rounded-full border border-white/10">music</span>
+                {featuredPost ? (
+                    <PublicPostCard post={featuredPost} featured />
+                ) : (
+                    <article className="glass rounded-3xl overflow-hidden grid md:grid-cols-2 group cursor-pointer hover:border-jstar-brass/30 transition-all duration-500 shadow-2xl">
+                        {/* Placeholder when no posts */}
+                        <div className="relative h-64 md:h-auto overflow-hidden">
+                            <div className="absolute inset-0 bg-gradient-to-br from-jstar-purple via-jstar-bg to-jstar-cyan opacity-80 mix-blend-overlay" />
+                            <div className="absolute inset-0 bg-gradient-to-br from-jstar-purple/20 to-jstar-cyan/20" />
                         </div>
-                    </div>
-
-                    {/* Content */}
-                    <div className="p-8 md:p-12 flex flex-col justify-center relative">
-                        {/* Star decoration */}
-                        <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                            <Star className="w-32 h-32" />
+                        <div className="p-8 md:p-12 flex flex-col justify-center relative">
+                            <h3 className="text-3xl md:text-4xl font-heading font-bold mb-4 leading-tight">
+                                Coming Soon...
+                            </h3>
+                            <p className="text-jstar-muted text-lg leading-relaxed mb-8">
+                                The first story is being crafted. Stay tuned for insights on code, creativity, and everything in between.
+                            </p>
                         </div>
-
-                        {/* Meta */}
-                        <div className="flex items-center gap-3 text-sm text-jstar-brass font-mono mb-4">
-                            <Calendar className="w-4 h-4" />
-                            <span>Feb 12, 2026</span>
-                            <span className="w-1 h-1 rounded-full bg-white/20"></span>
-                            <Clock className="w-4 h-4" />
-                            <span>12 min read</span>
-                        </div>
-
-                        {/* Title */}
-                        <h3 className="text-3xl md:text-4xl font-heading font-bold mb-4 leading-tight group-hover:text-jstar-brass transition-colors">
-                            Algorithmic Jazz: Chaos Theory in React State Management
-                        </h3>
-
-                        {/* Excerpt */}
-                        <p className="text-jstar-muted text-lg leading-relaxed mb-8">
-                            How improvisational techniques can help us build more resilient, adaptive UI systems. Moving beyond
-                            rigid state machines into fluid, responsive interfaces.
-                        </p>
-
-                        {/* Author */}
-                        <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-jstar-brass to-jstar-purple p-[2px]">
-                                <div className="w-full h-full rounded-full bg-jstar-surface flex items-center justify-center font-heading font-bold text-xs">
-                                    JS
-                                </div>
-                            </div>
-                            <div>
-                                <p className="text-sm font-bold text-jstar-text">John Star</p>
-                                <p className="text-xs text-jstar-muted font-mono">Full Stack Architect</p>
-                            </div>
-                        </div>
-                    </div>
-                </article>
+                    </article>
+                )}
             </section>
 
             {/* Recent Posts */}
@@ -194,79 +173,23 @@ export default function Home() {
                     </Link>
                 </div>
 
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {/* Post Card 1 */}
-                    <article className="glass rounded-xl overflow-hidden hover:-translate-y-2 hover:shadow-xl hover:border-jstar-cyan/30 transition-all duration-300 group cursor-pointer flex flex-col h-full">
-                        <div className="h-48 bg-gradient-to-br from-jstar-cyan/20 to-black relative overflow-hidden">
-                            <div
-                                className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=1000&auto=format&fit=crop')] bg-cover bg-center opacity-40 group-hover:scale-110 transition-transform duration-700"
-                            ></div>
-                            <span className="absolute top-4 left-4 bg-black/60 backdrop-blur border border-white/10 text-jstar-cyan text-xs font-mono px-2 py-1 rounded">code</span>
-                        </div>
-                        <div className="p-6 flex flex-col flex-1">
-                            <h3 className="text-xl font-heading font-bold mb-3 group-hover:text-jstar-cyan transition-colors">
-                                The Perfect Terminal Setup
-                            </h3>
-                            <p className="text-sm text-jstar-muted mb-6 flex-1">
-                                Configuring Zsh, tmux, and Neovim for maximum flow state productivity.
-                            </p>
-                            <div className="flex items-center justify-between text-xs text-jstar-muted border-t border-white/5 pt-4">
-                                <span>Feb 10, 2026</span>
-                                <span className="flex items-center gap-1">
-                                    <Clock className="w-3 h-3" /> 5 min
-                                </span>
-                            </div>
-                        </div>
-                    </article>
-
-                    {/* Post Card 2 */}
-                    <article className="glass rounded-xl overflow-hidden hover:-translate-y-2 hover:shadow-xl hover:border-jstar-ruby/30 transition-all duration-300 group cursor-pointer flex flex-col h-full">
-                        <div className="h-48 bg-gradient-to-br from-jstar-ruby/20 to-black relative overflow-hidden">
-                            <div
-                                className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1539593395743-7da5ee10ff07?q=80&w=1000&auto=format&fit=crop')] bg-cover bg-center opacity-40 group-hover:scale-110 transition-transform duration-700"
-                            ></div>
-                            <span className="absolute top-4 left-4 bg-black/60 backdrop-blur border border-white/10 text-jstar-ruby text-xs font-mono px-2 py-1 rounded">puzzles</span>
-                        </div>
-                        <div className="p-6 flex flex-col flex-1">
-                            <h3 className="text-xl font-heading font-bold mb-3 group-hover:text-jstar-ruby transition-colors">
-                                Solving the 4x4 Blindfolded
-                            </h3>
-                            <p className="text-sm text-jstar-muted mb-6 flex-1">
-                                Memory techniques and parity algorithms for big cubes.
-                            </p>
-                            <div className="flex items-center justify-between text-xs text-jstar-muted border-t border-white/5 pt-4">
-                                <span>Feb 08, 2026</span>
-                                <span className="flex items-center gap-1">
-                                    <Clock className="w-3 h-3" /> 8 min
-                                </span>
-                            </div>
-                        </div>
-                    </article>
-
-                    {/* Post Card 3 */}
-                    <article className="glass rounded-xl overflow-hidden hover:-translate-y-2 hover:shadow-xl hover:border-jstar-film/30 transition-all duration-300 group cursor-pointer flex flex-col h-full">
-                        <div className="h-48 bg-gradient-to-br from-jstar-film/20 to-black relative overflow-hidden">
-                            <div
-                                className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=1000&auto=format&fit=crop')] bg-cover bg-center opacity-40 group-hover:scale-110 transition-transform duration-700"
-                            ></div>
-                            <span className="absolute top-4 left-4 bg-black/60 backdrop-blur border border-white/10 text-jstar-film text-xs font-mono px-2 py-1 rounded">film</span>
-                        </div>
-                        <div className="p-6 flex flex-col flex-1">
-                            <h3 className="text-xl font-heading font-bold mb-3 group-hover:text-jstar-film transition-colors">
-                                Color Grading in DaVinci Resolve
-                            </h3>
-                            <p className="text-sm text-jstar-muted mb-6 flex-1">
-                                Creating the teal and orange look without destroying skin tones.
-                            </p>
-                            <div className="flex items-center justify-between text-xs text-jstar-muted border-t border-white/5 pt-4">
-                                <span>Feb 05, 2026</span>
-                                <span className="flex items-center gap-1">
-                                    <Clock className="w-3 h-3" /> 15 min
-                                </span>
-                            </div>
-                        </div>
-                    </article>
-                </div>
+                {recentPosts.length > 0 ? (
+                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {recentPosts.map((post, index) => (
+                            <PublicPostCard
+                                key={post.id}
+                                post={post}
+                                accentColor={accentColors[index % accentColors.length]}
+                            />
+                        ))}
+                    </div>
+                ) : (
+                    <div className="glass rounded-xl p-12 text-center">
+                        <p className="text-jstar-muted text-lg">
+                            No posts yet. Check back soon for new content!
+                        </p>
+                    </div>
+                )}
             </section>
         </div>
     )
