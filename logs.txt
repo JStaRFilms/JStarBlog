@@ -1,0 +1,99 @@
+PS C:\CreativeOS\01_Projects\Code\Personal_Stuff\2026-02-12_JStarBlog> # Install dependencies
+PS C:\CreativeOS\01_Projects\Code\Personal_Stuff\2026-02-12_JStarBlog> pnpm install
+Lockfile is up to date, resolution step is skipped
+Already up to date
+Done in 1.5s using pnpm v10.29.2
+PS C:\CreativeOS\01_Projects\Code\Personal_Stuff\2026-02-12_JStarBlog> 
+PS C:\CreativeOS\01_Projects\Code\Personal_Stuff\2026-02-12_JStarBlog> # Set up database
+PS C:\CreativeOS\01_Projects\Code\Personal_Stuff\2026-02-12_JStarBlog> pnpm db:push
+The filename, directory name, or volume label syntax is incorrect.
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command "db:push" not found
+
+Did you mean "pnpm db:reset"?
+PS C:\CreativeOS\01_Projects\Code\Personal_Stuff\2026-02-12_JStarBlog> pnpm db:seed
+
+> j-star-blog@0.1.0 db:seed C:\CreativeOS\01_Projects\Code\Personal_Stuff\2026-02-12_JStarBlog
+> prisma db seed
+
+Environment variables loaded from .env
+Running seed command `tsx prisma/seed.ts` ...
+Seed data created successfully!
+Tags: Next.js, React, TypeScript, Tailwind, Prisma, Web Dev, Tutorial
+Categories: Tutorials, Opinions, Tech Deep Dives
+Posts: 4 created (3 published, 1 draft)
+
+The seed command has been executed.
+PS C:\CreativeOS\01_Projects\Code\Personal_Stuff\2026-02-12_JStarBlog> 
+PS C:\CreativeOS\01_Projects\Code\Personal_Stuff\2026-02-12_JStarBlog> # Run development server
+PS C:\CreativeOS\01_Projects\Code\Personal_Stuff\2026-02-12_JStarBlog> pnpm dev
+
+> j-star-blog@0.1.0 dev C:\CreativeOS\01_Projects\Code\Personal_Stuff\2026-02-12_JStarBlog
+> next dev --turbopack
+
+   ▲ Next.js 15.5.12 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.1.155:3000
+   - Environments: .env
+
+ ✓ Starting...
+ ✓ Ready in 1719ms
+ ○ Compiling / ...
+ ✓ Compiled / in 6.5s
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."Post"."id" FROM "public"."Post" WHERE "public"."Post"."status" = CAST($1::text AS "public"."PostStatus") OFFSET $2) AS "sub"
+prisma:query SELECT "public"."Post"."id", "public"."Post"."title", "public"."Post"."slug", "public"."Post"."content", "public"."Post"."excerpt", "public"."Post"."coverImage", "public"."Post"."seoTitle", "public"."Post"."seoDescription", "public"."Post"."status"::text, "public"."Post"."publishedAt", "public"."Post"."readingTime", "public"."Post"."viewCount", "public"."Post"."createdAt", "public"."Post"."updatedAt" FROM "public"."Post" WHERE "public"."Post"."status" = CAST($1::text AS "public"."PostStatus") ORDER BY "public"."Post"."publishedAt" DESC LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."PostTag"."postId", "public"."PostTag"."tagId" FROM "public"."PostTag" WHERE "public"."PostTag"."postId" IN ($1,$2,$3) OFFSET $4
+prisma:query SELECT "public"."Tag"."id", "public"."Tag"."name", "public"."Tag"."slug" FROM "public"."Tag" WHERE "public"."Tag"."id" IN ($1,$2,$3,$4,$5) OFFSET $6
+prisma:query SELECT "public"."PostCategory"."postId", "public"."PostCategory"."categoryId" FROM "public"."PostCategory" WHERE "public"."PostCategory"."postId" IN ($1,$2,$3) OFFSET $4
+prisma:query SELECT "public"."Category"."id", "public"."Category"."name", "public"."Category"."slug" FROM "public"."Category" WHERE "public"."Category"."id" IN ($1,$2,$3) OFFSET $4
+ GET / 200 in 7574ms
+ ○ Compiling /posts ...
+ ✓ Compiled /posts in 604ms
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."Post"."id" FROM "public"."Post" WHERE "public"."Post"."status" = CAST($1::text AS "public"."PostStatus") OFFSET $2) AS "sub"
+prisma:query SELECT "public"."Post"."id", "public"."Post"."title", "public"."Post"."slug", "public"."Post"."content", "public"."Post"."excerpt", "public"."Post"."coverImage", "public"."Post"."seoTitle", "public"."Post"."seoDescription", "public"."Post"."status"::text, "public"."Post"."publishedAt", "public"."Post"."readingTime", "public"."Post"."viewCount", "public"."Post"."createdAt", "public"."Post"."updatedAt" FROM "public"."Post" WHERE "public"."Post"."status" = CAST($1::text AS "public"."PostStatus") ORDER BY "public"."Post"."publishedAt" DESC LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."PostTag"."postId", "public"."PostTag"."tagId" FROM "public"."PostTag" WHERE "public"."PostTag"."postId" IN ($1,$2,$3) OFFSET $4
+prisma:query SELECT "public"."Tag"."id", "public"."Tag"."name", "public"."Tag"."slug" FROM "public"."Tag" WHERE "public"."Tag"."id" IN ($1,$2,$3,$4,$5) OFFSET $6
+prisma:query SELECT "public"."PostCategory"."postId", "public"."PostCategory"."categoryId" FROM "public"."PostCategory" WHERE "public"."PostCategory"."postId" IN ($1,$2,$3) OFFSET $4
+prisma:query SELECT "public"."Category"."id", "public"."Category"."name", "public"."Category"."slug" FROM "public"."Category" WHERE "public"."Category"."id" IN ($1,$2,$3) OFFSET $4
+ GET /posts 200 in 789ms
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."Post"."id" FROM "public"."Post" WHERE "public"."Post"."status" = CAST($1::text AS "public"."PostStatus") OFFSET $2) AS "sub"
+prisma:query SELECT "public"."Post"."id", "public"."Post"."title", "public"."Post"."slug", "public"."Post"."content", "public"."Post"."excerpt", "public"."Post"."coverImage", "public"."Post"."seoTitle", "public"."Post"."seoDescription", "public"."Post"."status"::text, "public"."Post"."publishedAt", "public"."Post"."readingTime", "public"."Post"."viewCount", "public"."Post"."createdAt", "public"."Post"."updatedAt" FROM "public"."Post" WHERE "public"."Post"."status" = CAST($1::text AS "public"."PostStatus") ORDER BY "public"."Post"."publishedAt" DESC LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."PostTag"."postId", "public"."PostTag"."tagId" FROM "public"."PostTag" WHERE "public"."PostTag"."postId" IN ($1,$2,$3) OFFSET $4
+prisma:query SELECT "public"."Tag"."id", "public"."Tag"."name", "public"."Tag"."slug" FROM "public"."Tag" WHERE "public"."Tag"."id" IN ($1,$2,$3,$4,$5) OFFSET $6
+prisma:query SELECT "public"."PostCategory"."postId", "public"."PostCategory"."categoryId" FROM "public"."PostCategory" WHERE "public"."PostCategory"."postId" IN ($1,$2,$3) OFFSET $4
+prisma:query SELECT "public"."Category"."id", "public"."Category"."name", "public"."Category"."slug" FROM "public"."Category" WHERE "public"."Category"."id" IN ($1,$2,$3) OFFSET $4
+ GET /posts 200 in 230ms
+ ○ Compiling /[slug] ...
+ ✓ Compiled /[slug] in 1101ms
+prisma:query SELECT 1
+prisma:query SELECT "public"."Post"."id", "public"."Post"."title", "public"."Post"."slug", "public"."Post"."content", "public"."Post"."excerpt", "public"."Post"."coverImage", "public"."Post"."seoTitle", "public"."Post"."seoDescription", "public"."Post"."status"::text, "public"."Post"."publishedAt", "public"."Post"."readingTime", "public"."Post"."viewCount", "public"."Post"."createdAt", "public"."Post"."updatedAt" FROM "public"."Post" WHERE "public"."Post"."slug" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."PostTag"."postId", "public"."PostTag"."tagId" FROM "public"."PostTag" WHERE "public"."PostTag"."postId" IN ($1) OFFSET $2
+prisma:query SELECT "public"."Tag"."id", "public"."Tag"."name", "public"."Tag"."slug" FROM "public"."Tag" WHERE "public"."Tag"."id" IN ($1,$2,$3) OFFSET $4
+prisma:query SELECT "public"."PostCategory"."postId", "public"."PostCategory"."categoryId" FROM "public"."PostCategory" WHERE "public"."PostCategory"."postId" IN ($1) OFFSET $2
+prisma:query SELECT "public"."Category"."id", "public"."Category"."name", "public"."Category"."slug" FROM "public"."Category" WHERE "public"."Category"."id" IN ($1) OFFSET $2
+ ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+prisma:query SELECT "public"."Post"."id", "public"."Post"."title", "public"."Post"."slug", "public"."Post"."content", "public"."Post"."excerpt", "public"."Post"."coverImage", "public"."Post"."seoTitle", "public"."Post"."seoDescription", "public"."Post"."status"::text, "public"."Post"."publishedAt", "public"."Post"."readingTime", "public"."Post"."viewCount", "public"."Post"."createdAt", "public"."Post"."updatedAt" FROM "public"."Post" WHERE ("public"."Post"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."PostTag"."postId", "public"."PostTag"."tagId" FROM "public"."PostTag" WHERE "public"."PostTag"."postId" IN ($1) OFFSET $2
+prisma:query SELECT "public"."Post"."id", "public"."Post"."title", "public"."Post"."slug", "public"."Post"."content", "public"."Post"."excerpt", "public"."Post"."coverImage", "public"."Post"."seoTitle", "public"."Post"."seoDescription", "public"."Post"."status"::text, "public"."Post"."publishedAt", "public"."Post"."readingTime", "public"."Post"."viewCount", "public"."Post"."createdAt", "public"."Post"."updatedAt" FROM "public"."Post" WHERE ("public"."Post"."id" <> $1 AND "public"."Post"."status" = CAST($2::text AS "public"."PostStatus") AND ("public"."Post"."id") IN (SELECT "t1"."postId" FROM "public"."PostTag" AS "t1" WHERE ("t1"."tagId" IN ($3,$4,$5) AND "t1"."postId" IS NOT NULL))) ORDER BY "public"."Post"."publishedAt" DESC LIMIT $6 OFFSET $7
+prisma:query SELECT "public"."PostTag"."postId", "public"."PostTag"."tagId" FROM "public"."PostTag" WHERE "public"."PostTag"."postId" IN ($1) OFFSET $2
+prisma:query SELECT "public"."Tag"."id", "public"."Tag"."name", "public"."Tag"."slug" FROM "public"."Tag" WHERE "public"."Tag"."id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."PostCategory"."postId", "public"."PostCategory"."categoryId" FROM "public"."PostCategory" WHERE "public"."PostCategory"."postId" IN ($1) OFFSET $2
+prisma:query SELECT "public"."Category"."id", "public"."Category"."name", "public"."Category"."slug" FROM "public"."Category" WHERE "public"."Category"."id" IN ($1) OFFSET $2
+[tiptap warn]: Duplicate extension names found: ['link', 'horizontalRule', 'underline']. This can lead to issues.
+Failed to generate HTML from JSON: ReferenceError: window is not defined
+    at generateHTMLFromJSON (src\features\editor\utils\generateHTML.ts:102:34)
+    at PostContent (src\features\posts\components\PostContent.tsx:24:38)
+  100 | export function generateHTMLFromJSON(json: EditorContent): string {
+  101 |     try {
+> 102 |         return tiptapGenerateHTML(json, extensions)
+      |                                  ^
+  103 |     } catch (error) {
+  104 |         console.error('Failed to generate HTML from JSON:', error)
+  105 |         return ''
+ GET /getting-started-with-nextjs-15 200 in 2848ms
+ ○ Compiling /api/posts/[id]/views ...
+ ✓ Compiled /api/posts/[id]/views in 541ms
+prisma:query SELECT 1
+prisma:query UPDATE "public"."Post" SET "viewCount" = ("public"."Post"."viewCount" + $1), "updatedAt" = $2 WHERE ("public"."Post"."id" = $3 AND 1=1) RETURNING "public"."Post"."id", "public"."Post"."title", "public"."Post"."slug", "public"."Post"."content", "public"."Post"."excerpt", "public"."Post"."coverImage", "public"."Post"."seoTitle", "public"."Post"."seoDescription", "public"."Post"."status"::text, "public"."Post"."publishedAt", "public"."Post"."readingTime", "public"."Post"."viewCount", "public"."Post"."createdAt", "public"."Post"."updatedAt"
+ POST /api/posts/cmlmsxkwd000a13ovx5xmuzpg/views 200 in 1922ms
+prisma:query UPDATE "public"."Post" SET "viewCount" = ("public"."Post"."viewCount" + $1), "updatedAt" = $2 WHERE ("public"."Post"."id" = $3 AND 1=1) RETURNING "public"."Post"."id", "public"."Post"."title", "public"."Post"."slug", "public"."Post"."content", "public"."Post"."excerpt", "public"."Post"."coverImage", "public"."Post"."seoTitle", "public"."Post"."seoDescription", "public"."Post"."status"::text, "public"."Post"."publishedAt", "public"."Post"."readingTime", "public"."Post"."viewCount", "public"."Post"."createdAt", "public"."Post"."updatedAt"
+ POST /api/posts/cmlmsxkwd000a13ovx5xmuzpg/views 200 in 1946ms
